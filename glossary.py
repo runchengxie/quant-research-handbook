@@ -63,9 +63,11 @@ def render(zh: bool) -> str:
 <html lang="{other}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{heading} · {name}</title>
-<link rel="stylesheet" href="glossary.css"><script defer src="search.js"></script></head>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="glossary.css"><link rel="stylesheet" href="theme.css"><script defer src="search.js"></script></head>
 <body><header><a href="{home}">{name}</a>
-<a id="switch" lang="{target}" hreflang="{target}" href="{tr('glossary.zh-CN.html', 'glossary.html')}">{tr('简体中文', 'English')}</a></header>
+<span class="header-tools"><button id="theme-toggle" type="button" title="{tr('Theme: System. Switch to Light', '主题：跟随系统。点击切换到浅色')}" aria-label="{tr('Theme: System. Switch to Light', '主题：跟随系统。点击切换到浅色')}">{tr('System', '跟随系统')}</button>
+<a id="switch" lang="{target}" hreflang="{target}" href="{tr('glossary.zh-CN.html', 'glossary.html')}">{tr('简体中文', 'English')}</a></span></header>
 <main><div id="lookup" class="intro"><h1>{heading}</h1>
 <p>{tr(f'{total} terms in {len(sections)} subjects. Select a term to link to its definition.', f'共 {len(sections)} 类，{total} 个词条。点击术语名称即可定位并收藏。')}</p>
 <noscript><nav>{' · '.join(subjects)}</nav></noscript></div>

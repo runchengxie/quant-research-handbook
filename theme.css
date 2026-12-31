@@ -1,0 +1,94 @@
+/* Single warm-paper palette shared by all six pages. In system mode the
+   root has no data-theme, so color-scheme and prefers-color-scheme decide. */
+:root {
+  color-scheme: light;
+  accent-color: var(--accent);
+  --paper: #faf9f5;
+  --ink: #201f1c;
+  --secondary: #5c5a54;
+  --accent: #992f1d;
+  --rule: #ccc9bf;
+  --track: #e9e6dc;
+  --dark-paper: #1c1c1a;
+  --dark-ink: #f2efe7;
+  --dark-secondary: #bdbab2;
+  --dark-accent: #ff9a7f;
+  --dark-rule: #4a4a43;
+  --dark-track: #34342f;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: var(--dark-paper);
+    --ink: var(--dark-ink);
+    --secondary: var(--dark-secondary);
+    --accent: var(--dark-accent);
+    --rule: var(--dark-rule);
+    --track: var(--dark-track);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: var(--dark-paper);
+  --ink: var(--dark-ink);
+  --secondary: var(--dark-secondary);
+  --accent: var(--dark-accent);
+  --rule: var(--dark-rule);
+  --track: var(--dark-track);
+}
+
+input::placeholder {
+  color: var(--secondary);
+  opacity: 1;
+}
+
+/* Compact native control; hidden without JavaScript. */
+#theme-toggle {
+  display: none;
+  width: auto;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.16rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--secondary);
+  font: 500 0.78rem/1.5 var(--sans, system-ui, sans-serif);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+html.js #theme-toggle {
+  display: inline-flex;
+  align-items: center;
+}
+
+#theme-toggle:hover {
+  border-color: currentColor;
+  color: var(--accent);
+}
+
+#theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --paper: #fff;
+    --ink: #000;
+    --secondary: #333;
+    --accent: #000;
+    --rule: #999;
+    --track: #eee;
+  }
+
+  #theme-toggle {
+    display: none !important;
+  }
+}

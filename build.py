@@ -39,10 +39,11 @@ def resources(zh):
                    f'<dd>{escape(cn if zh else en)}</dd></div>' for name, url, en, cn in READING)
     return f'''<!doctype html><html lang="{lang}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · {brand}</title><link rel="stylesheet" href="glossary.css">
+<title>{title} · {brand}</title><script src="theme.js"></script><link rel="stylesheet" href="glossary.css"><link rel="stylesheet" href="theme.css">
 <header><a href="index{suffix}.html">{brand}</a>
+<span class="header-tools"><button id="theme-toggle" type="button" title="{'主题：跟随系统。点击切换到浅色' if zh else 'Theme: System. Switch to Light'}" aria-label="{'主题：跟随系统。点击切换到浅色' if zh else 'Theme: System. Switch to Light'}">{'跟随系统' if zh else 'System'}</button>
 <a href="glossary{suffix}.html">{'术语表' if zh else 'Glossary'}</a>
-<a lang="{other}" href="resources{alternate}.html">{'English' if zh else '简体中文'}</a></header>
+<a lang="{other}" href="resources{alternate}.html">{'English' if zh else '简体中文'}</a></span></header>
 <main><h1>{title}</h1><p>{'2026 年 12 月 31 日整理。首章只运行了前三项，其余供延伸阅读。' if zh else 'Reviewed 31 December 2026. Only the first three libraries were run for chapter one.'}
 <a href="https://github.com/runchengxie/quant-research-handbook#reproduce">{'复现步骤' if zh else 'Reproduce'}</a></p>
 <dl>{rows}</dl></main></html>'''
@@ -53,7 +54,7 @@ def build(out):
     for name, render in [('index', home.render), ('glossary', glossary.render), ('resources', resources)]:
         for zh, ext in [(False, '.html'), (True, '.zh-CN.html')]:
             (out / (name + ext)).write_text(render(zh).rstrip() + '\n', encoding='utf-8')
-    for file in ('home.css', 'glossary.css', 'search.js'):
+    for file in ('home.css', 'glossary.css', 'search.js', 'theme.js', 'theme.css'):
         copyfile(ROOT / file, out / file)
     (out / '.nojekyll').touch()
 

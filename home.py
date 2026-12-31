@@ -86,10 +86,12 @@ def render(zh: bool) -> str:
 <html lang="{lang}"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="theme.js"></script>
 <meta name="description" content="{description}">
 <meta name="color-scheme" content="light dark">
 <title>{title} · {site}</title>
 <link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <a class="skip" href="#main">{tr('Skip to content', '跳到正文')}</a>
@@ -102,6 +104,7 @@ def render(zh: bool) -> str:
 <a href="./{glossary}">{tr('Glossary', '术语表')}</a>
 <a href="./{resources}">{tr('Resources', '资源')}</a>
 <a href="{code_url}">{tr('Code', '代码')}</a>
+<button id="theme-toggle" type="button" title="{tr('Theme: System. Switch to Light', '主题：跟随系统。点击切换到浅色')}" aria-label="{tr('Theme: System. Switch to Light', '主题：跟随系统。点击切换到浅色')}">{tr('System', '跟随系统')}</button>
 <a class="switch" href="{other_home}" lang="{other_lang}" hreflang="{other_lang}">{tr('简体中文', 'English')}</a>
 </nav>
 </header>
