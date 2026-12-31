@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · Quant Research Handbook</title>
+<link rel="stylesheet" href="glossary.css"><script defer src="search.js"></script></head>
+<body><header><a href="./index.html">Quant Research Handbook</a>
+<a id="switch" lang="zh-CN" hreflang="zh-CN" href="glossary.zh-CN.html">简体中文</a></header>
+<main><div id="lookup"><h1>Glossary</h1>
+<p>227 terms in 9 subjects. Select a term to link to its definition.</p>
+<div role="search" hidden>
+<label>English, Chinese or abbreviation<input type="search" id="query" placeholder="e.g. Rank IC, DSR, 回撤" autocomplete="off"></label>
+<label>Subject<select id="category"><option value="">All subjects</option><option value="01">Factor analysis (32)</option><option value="02">Machine learning (28)</option><option value="03">Statistics (28)</option><option value="04">Validation and overfitting (25)</option><option value="05">Portfolio returns (26)</option><option value="06">Risk (18)</option><option value="07">Execution and capacity (23)</option><option value="08">Alternative data (31)</option><option value="09">Fundamentals (16)</option></select></label>
+<button id="clear" type="button">Reset</button>
+<output id="count" aria-live="polite"></output></div>
+<noscript><nav><a href="#subject-01">Factor analysis</a> · <a href="#subject-02">Machine learning</a> · <a href="#subject-03">Statistics</a> · <a href="#subject-04">Validation and overfitting</a> · <a href="#subject-05">Portfolio returns</a> · <a href="#subject-06">Risk</a> · <a href="#subject-07">Execution and capacity</a> · <a href="#subject-08">Alternative data</a> · <a href="#subject-09">Fundamentals</a></nav></noscript></div>
+<p id="empty" hidden>No matches. Try a shorter term or reset the subject.</p>
+<section id="subject-01" data-category="01">
+<h2><small>01</small> Factor analysis</h2><dl><div id="factor" class="entry">
+<dt><a href="#factor">Factor</a><span lang="zh-CN">因子</span></dt>
+<dd>A measurable characteristic, such as earnings yield, used to describe risk or forecast an outcome. A factor need not predict returns.</dd></div><div id="signal" class="entry">
+<dt><a href="#signal">Signal</a><span lang="zh-CN">交易信号</span></dt>
+<dd>A score available at decision time. Record whether it is the raw forecast, a direction-adjusted score or the final trading input.</dd></div><div id="label" class="entry">
+<dt><a href="#label">Target variable (label)</a><span lang="zh-CN">预测目标（标签）</span></dt>
+<dd>The outcome a model learns to predict. A future earnings rank and a future stock return require different labels.</dd></div><div id="forward-return" class="entry">
+<dt><a href="#forward-return">Forward return</a><span lang="zh-CN">未来收益率</span></dt>
+<dd>Exit value ÷ entry value − 1, with distributions handled consistently. A score computed after the close cannot trade at that close.</dd></div><div id="horizon" class="entry">
+<dt><a href="#horizon">Forecast horizon</a><span lang="zh-CN">预测期限</span></dt>
+<dd>Time spanned by the target. Daily scores can forecast 20-day returns even if the portfolio rebalances weekly.</dd></div><div id="cross-section" class="entry">
+<dt><a href="#cross-section">Cross-section</a><span lang="zh-CN">横截面（截面）</span></dt>
+<dd>Compare different stocks at the same time. Pooling all stock-days gives dates with more stocks more influence.</dd></div><div id="ic" class="entry">
+<dt><a href="#ic">Information coefficient (IC, Pearson IC)</a><span lang="zh-CN">信息系数（普通 IC）</span></dt>
+<dd>Here, the Pearson correlation of scores and forward returns across stocks on one date. Some libraries call rank correlation IC. An IC of 0.05 is not a 5% return.</dd></div><div id="rank-ic" class="entry">
+<dt><a href="#rank-ic">Rank information coefficient (Rank IC, Spearman IC)</a><span lang="zh-CN">秩信息系数（排名 IC）</span></dt>
+<dd>Correlate the two sets of ranks on matched stocks, assigning average ranks to ties. Perfect ordering gives 1 even if return gaps differ wildly.</dd></div><div id="ic-mean" class="entry">
+<dt><a href="#ic-mean">Mean IC (IC Mean, Mean Rank IC)</a><span lang="zh-CN">平均信息系数（IC 均值）</span></dt>
+<dd>Sum date-level ICs and divide by the number of valid dates. State whether the inputs are Pearson or rank ICs and how dates are weighted.</dd></div><div id="ic-std" class="entry">
+<dt><a href="#ic-std">IC standard deviation (IC Std)</a><span lang="zh-CN">信息系数标准差</span></dt>
+<dd>Dispersion of daily ICs. The sample version divides the sum of squared deviations by T − 1 before taking the square root.</dd></div><div id="icir" class="entry">
+<dt><a href="#icir">IC information ratio (ICIR)</a><span lang="zh-CN">信息系数比率（IC 信息比率）</span></dt>
+<dd>Mean IC ÷ sample standard deviation of IC, unannualized here. Undefined at zero dispersion. Serial dependence undermines simple square-root annualization.</dd></div><div id="rank-icir" class="entry">
+<dt><a href="#rank-icir">Rank IC information ratio (Rank ICIR)</a><span lang="zh-CN">秩信息系数比率</span></dt>
+<dd>Mean Rank IC ÷ sample standard deviation of Rank IC. A large negative value can indicate consistently reversed rankings.</dd></div><div id="ic-positive-ratio" class="entry">
+<dt><a href="#ic-positive-ratio">IC positive ratio (IC win rate)</a><span lang="zh-CN">IC 胜率（正向比例）</span></dt>
+<dd>Dates with IC strictly above zero ÷ valid IC dates. A zero counts in the denominator. This is not the share of profitable stocks.</dd></div><div id="cumulative-ic" class="entry">
+<dt><a href="#cumulative-ic">Cumulative IC</a><span lang="zh-CN">累计 IC</span></dt>
+<dd>Running sum of date-level ICs. Its slope reflects local average IC. The curve is not a compounded portfolio value.</dd></div><div id="rolling-ic" class="entry">
+<dt><a href="#rolling-ic">Rolling IC</a><span lang="zh-CN">滚动 IC</span></dt>
+<dd>Mean IC over a trailing window, such as 20 trading days. When trading on it, include only outcomes already known at decision time.</dd></div><div id="ic-decay" class="entry">
+<dt><a href="#ic-decay">IC decay (lagged IC)</a><span lang="zh-CN">IC 衰减（滞后 IC）</span></dt>
+<dd>Compare today&#x27;s score with returns at several lags. Day 5 alone tests remaining skill. Days 1 to 5 together include early effects.</dd></div><div id="weighted-ic" class="entry">
+<dt><a href="#weighted-ic">Weighted IC</a><span lang="zh-CN">加权 IC</span></dt>
+<dd>Weighted covariance divided by the product of weighted standard deviations. State the weights and whether the inputs are ranks or raw values.</dd></div><div id="top-ic" class="entry">
+<dt><a href="#top-ic">Top IC</a><span lang="zh-CN">高分组内 IC</span></dt>
+<dd>One convention computes IC only among the highest K scores. This tests their internal order, not whether those K stocks beat the benchmark.</dd></div><div id="long-ic" class="entry">
+<dt><a href="#long-ic">Long IC</a><span lang="zh-CN">多头端 IC</span></dt>
+<dd>A measure of predictive skill on the long side. Specify the eligible universe, cutoff and weights because the term has no single formula.</dd></div><div id="short-ic" class="entry">
+<dt><a href="#short-ic">Short IC</a><span lang="zh-CN">空头端 IC</span></dt>
+<dd>Predictive skill among short candidates. Check whether the target is the stock return or the short position&#x27;s profit. Their signs differ.</dd></div><div id="neutralization" class="entry">
+<dt><a href="#neutralization">Factor neutralization</a><span lang="zh-CN">因子中性化</span></dt>
+<dd>Remove specified exposures, for example by regressing scores or returns on size, industry and other controls with an intercept and keeping residuals. Use same-period exposures, handle collinearity or dummy traps, control only exposures included in the model, and avoid future information.</dd></div><div id="orthogonalization" class="entry">
+<dt><a href="#orthogonalization">Orthogonalization</a><span lang="zh-CN">正交化</span></dt>
+<dd>Subtract a projection onto existing factors. In sequential procedures, changing which factor goes first can change the result.</dd></div><div id="neutralized-ic" class="entry">
+<dt><a href="#neutralized-ic">Neutralized IC (exposure-adjusted IC)</a><span lang="zh-CN">中性化 IC（暴露调整后 IC）</span></dt>
+<dd>Compute IC after adjusting scores, returns or both for exposures. Specify the adjusted side and whether ranking comes before adjustment.</dd></div><div id="partial-ic" class="entry">
+<dt><a href="#partial-ic">Partial IC</a><span lang="zh-CN">偏信息系数（偏相关 IC）</span></dt>
+<dd>Regress scores and outcomes separately on the same controls with an intercept, then correlate their residuals. This measures conditional linear association.</dd></div><div id="incremental-ic" class="entry">
+<dt><a href="#incremental-ic">Incremental IC (ΔIC, Delta IC)</a><span lang="zh-CN">增量 IC</span></dt>
+<dd>On each matched date and stock set, subtract baseline IC from augmented-model IC, then average the differences. Keep the target fixed.</dd></div><div id="industry-ic" class="entry">
+<dt><a href="#industry-ic">IC by industry (sector IC)</a><span lang="zh-CN">分行业 IC</span></dt>
+<dd>Compute IC within each industry. An equal-industry average can differ from an average weighted by the number of stocks.</dd></div><div id="size-ic" class="entry">
+<dt><a href="#size-ic">IC by market capitalization</a><span lang="zh-CN">分市值 IC</span></dt>
+<dd>Calculate IC within size buckets defined at the decision date. Check whether any apparent edge is confined to illiquid small caps.</dd></div><div id="time-series-ic" class="entry">
+<dt><a href="#time-series-ic">Time-series IC</a><span lang="zh-CN">时间序列 IC</span></dt>
+<dd>For one asset, correlate scores and subsequent outcomes across dates. A good time-series signal need not rank different stocks well.</dd></div><div id="ic-t-stat" class="entry">
+<dt><a href="#ic-t-stat">IC t-statistic (IC t-value)</a><span lang="zh-CN">IC 的 t 值</span></dt>
+<dd>For a zero-mean null, divide mean IC by its standard error. Overlapping returns can require a serial-correlation adjustment, such as HAC.</dd></div><div id="factor-autocorrelation" class="entry">
+<dt><a href="#factor-autocorrelation">Factor autocorrelation (rank persistence)</a><span lang="zh-CN">因子自相关性（排名持续性）</span></dt>
+<dd>Correlate scores or ranks on common stocks at two dates. Stable ranks can limit turnover, but trades also depend on portfolio rules.</dd></div><div id="factor-correlation" class="entry">
+<dt><a href="#factor-correlation">Factor correlation</a><span lang="zh-CN">因子相关性</span></dt>
+<dd>Compare two factors on the same assets and dates. Low correlation alone does not establish incremental forecasting skill.</dd></div><div id="factor-dispersion" class="entry">
+<dt><a href="#factor-dispersion">Factor dispersion</a><span lang="zh-CN">因子离散度</span></dt>
+<dd>Cross-sectional spread of scores, often measured by standard deviation or interquartile range. Constant scores cannot yield a valid IC.</dd></div></dl>
+<a class="top" href="#lookup">↑ Back to search</a></section><section id="subject-02" data-category="02">
+<h2><small>02</small> Machine learning</h2><dl><div id="mae" class="entry">
+<dt><a href="#mae">Mean absolute error (MAE)</a><span lang="zh-CN">平均绝对误差</span></dt>
+<dd>Mean of |actual − predicted|, in the same units as the target. Less sensitive to outliers than MSE but not differentiable at zero error.</dd></div><div id="mse" class="entry">
+<dt><a href="#mse">Mean squared error (MSE)</a><span lang="zh-CN">均方误差</span></dt>
+<dd>Mean of (actual − predicted)²; units are the target squared. Squaring penalizes large errors heavily.</dd></div><div id="rmse" class="entry">
+<dt><a href="#rmse">Root mean squared error (RMSE)</a><span lang="zh-CN">均方根误差</span></dt>
+<dd>√MSE, returned to the target&#x27;s units. Compare models only on the same target, sample and scaling.</dd></div><div id="r-squared" class="entry">
+<dt><a href="#r-squared">Coefficient of determination (R²)</a><span lang="zh-CN">决定系数</span></dt>
+<dd>1 − SS_res / SS_tot, where SS_tot uses deviations from the sample mean. For non-linear or out-of-sample predictions it can be negative.</dd></div><div id="oos-r-squared" class="entry">
+<dt><a href="#oos-r-squared">Out-of-sample R² (OOS R²)</a><span lang="zh-CN">样本外决定系数</span></dt>
+<dd>Compute 1 − SS_res / SS_tot on unseen data, using the benchmark mean fixed in advance (often the training mean). Negative values mean the model loses to that benchmark.</dd></div><div id="accuracy" class="entry">
+<dt><a href="#accuracy">Accuracy</a><span lang="zh-CN">准确率</span></dt>
+<dd>Correct predictions divided by all predictions. Misleading when classes are imbalanced; state the threshold and base rate.</dd></div><div id="precision" class="entry">
+<dt><a href="#precision">Precision (positive predictive value)</a><span lang="zh-CN">精确率（查准率）</span></dt>
+<dd>True positives ÷ (true positives + false positives) at a chosen threshold. Low precision means many false alarms.</dd></div><div id="recall" class="entry">
+<dt><a href="#recall">Recall (sensitivity, true positive rate)</a><span lang="zh-CN">召回率（查全率、真正例率）</span></dt>
+<dd>True positives ÷ (true positives + false negatives). Report alongside precision because raising one often lowers the other.</dd></div><div id="f1-score" class="entry">
+<dt><a href="#f1-score">F1 score</a><span lang="zh-CN">F1 分数</span></dt>
+<dd>Harmonic mean of precision and recall, 2PR / (P + R), at one threshold. It weights false positives and false negatives equally; the macro or weighted average must be stated for multiclass tasks.</dd></div><div id="roc-auc" class="entry">
+<dt><a href="#roc-auc">ROC AUC (area under the ROC curve)</a><span lang="zh-CN">ROC 曲线下面积</span></dt>
+<dd>Probability a randomly chosen positive scores above a randomly chosen negative, with ties handled by convention. Threshold-free ranking measure; 0.5 is random and it can look optimistic under imbalance.</dd></div><div id="pr-auc" class="entry">
+<dt><a href="#pr-auc">PR AUC (area under the precision–recall curve)</a><span lang="zh-CN">PR 曲线下面积</span></dt>
+<dd>Area under precision versus recall across thresholds. More informative than ROC AUC when positives are rare; its random baseline equals the positive rate.</dd></div><div id="average-precision" class="entry">
+<dt><a href="#average-precision">Average precision (AP)</a><span lang="zh-CN">平均精确率</span></dt>
+<dd>Sum of precision at each recall step weighted by the gain in recall; formally the step-wise area under the PR curve. Prefer it over trapezoidal PR AUC when definitions vary.</dd></div><div id="log-loss" class="entry">
+<dt><a href="#log-loss">Log loss (cross-entropy loss)</a><span lang="zh-CN">对数损失（交叉熵损失）</span></dt>
+<dd>−(1/N) Σ[y ln p + (1 − y) ln(1 − p)] for binary labels y ∈ {0,1} and predicted probability p. Punishes confident wrong probabilities; clip p away from 0 and 1.</dd></div><div id="brier-score" class="entry">
+<dt><a href="#brier-score">Brier score</a><span lang="zh-CN">布里尔分数</span></dt>
+<dd>Mean squared difference between probabilities p and binary outcomes y: (1/N) Σ(p − y)². Lower is better; 0.25 matches a constant 0.5 forecast on an evenly split sample.</dd></div><div id="calibration" class="entry">
+<dt><a href="#calibration">Probability calibration</a><span lang="zh-CN">概率校准</span></dt>
+<dd>Agreement between forecast probabilities and observed frequencies, assessed with reliability curves or calibration error. Fit calibration on validation or out-of-fold predictions and evaluate on a separate test set; a model can rank well yet be poorly calibrated. Check by regime and sample size.</dd></div><div id="precision-at-k" class="entry">
+<dt><a href="#precision-at-k">Precision@K (P@K)</a><span lang="zh-CN">前 K 名精确率</span></dt>
+<dd>Fraction of the top-K ranked items that are relevant or profitable under the stated label rule. It ignores ordering within the K and depends on K and the base rate.</dd></div><div id="ndcg-at-k" class="entry">
+<dt><a href="#ndcg-at-k">NDCG@K (normalized discounted cumulative gain)</a><span lang="zh-CN">前 K 名归一化折损累计增益</span></dt>
+<dd>DCG@K = Σ_{i=1..K} gain(rel_i) / log₂(i + 1), divided by ideal DCG@K computed by sorting true relevances; state the gain mapping (for example binary or 2^rel − 1), tie handling and that NDCG lies in [0, 1].</dd></div><div id="learning-to-rank" class="entry">
+<dt><a href="#learning-to-rank">Learning to rank (LTR)</a><span lang="zh-CN">排序学习</span></dt>
+<dd>Supervised methods trained to order items, with pointwise, pairwise or listwise losses. Cross-sectional stock ranking needs labels aligned to the same date and careful handling of ties.</dd></div><div id="feature-importance" class="entry">
+<dt><a href="#feature-importance">Feature importance</a><span lang="zh-CN">特征重要性</span></dt>
+<dd>Summaries of how much a model relies on each input, from split gain, permutation or coefficient size. Different methods answer different questions and can disagree; correlated features divide or distort credit.</dd></div><div id="shap" class="entry">
+<dt><a href="#shap">SHAP (Shapley additive explanations)</a><span lang="zh-CN">SHAP 值（合作博弈特征归因）</span></dt>
+<dd>Additive attribution based on cooperative game theory: prediction = base value + sum of SHAP values. Exact values are costly for complex models; correlated inputs and background-data choices affect interpretation.</dd></div><div id="ablation" class="entry">
+<dt><a href="#ablation">Ablation study</a><span lang="zh-CN">消融实验</span></dt>
+<dd>Remove or replace one component, data source or feature group while keeping the rest fixed, then measure the change on the same validation scheme. It isolates contribution only if retraining and tuning are held comparable.</dd></div><div id="ridge" class="entry">
+<dt><a href="#ridge">Ridge regression (L2 penalty)</a><span lang="zh-CN">岭回归（L2 正则）</span></dt>
+<dd>Minimizes squared error plus λ Σβ_j², shrinking coefficients toward zero; the intercept is usually unpenalized. Standardize features before penalizing and tune λ inside training data.</dd></div><div id="elastic-net" class="entry">
+<dt><a href="#elastic-net">Elastic net</a><span lang="zh-CN">弹性网络</span></dt>
+<dd>Minimizes squared error plus a weighted mix of L1 and L2 penalties, λ[α Σ|β_j| + (1 − α) Σβ_j²/2] under a common convention. L1 sparsifies while L2 stabilizes correlated inputs; standardize and tune λ and α inside training data.</dd></div><div id="lightgbm" class="entry">
+<dt><a href="#lightgbm">LightGBM</a><span lang="zh-CN">LightGBM 梯度提升树</span></dt>
+<dd>Gradient-boosted decision trees with histogram splits and leaf-wise growth. Fast on tabular data but can overfit small or noisy samples; early stopping and depth/leaf limits are required.</dd></div><div id="xgboost" class="entry">
+<dt><a href="#xgboost">XGBoost</a><span lang="zh-CN">XGBoost 梯度提升树</span></dt>
+<dd>Regularized gradient-boosted trees; default grows depth-wise, while exact greedy or histogram methods are split-finding algorithms and can also support lossguide leaf-wise growth. Tuning, feature leakage and validation design often matter more than library choice.</dd></div><div id="lstm" class="entry">
+<dt><a href="#lstm">Long short-term memory (LSTM)</a><span lang="zh-CN">长短期记忆网络</span></dt>
+<dd>Recurrent neural network with gates for carrying information across time steps. Useful for sequences but data-hungry, slower to train and prone to leakage if windows are split carelessly.</dd></div><div id="transformer" class="entry">
+<dt><a href="#transformer">Transformer</a><span lang="zh-CN">Transformer 模型</span></dt>
+<dd>Attention-based sequence model that weights tokens or time steps by learned relevance. Flexible but parameter-heavy; on financial panels, validation and data quality usually dominate architecture gains.</dd></div><div id="stacking" class="entry">
+<dt><a href="#stacking">Stacking (stacked generalization)</a><span lang="zh-CN">堆叠集成</span></dt>
+<dd>Train a meta-model on out-of-fold predictions from several base models. Base-model predictions fed to the meta-model must come from folds that did not see the held-out rows.</dd></div></dl>
+<a class="top" href="#lookup">↑ Back to search</a></section><section id="subject-03" data-category="03">
+<h2><small>03</small> Statistics</h2><dl><div id="expectation" class="entry">
+<dt><a href="#expectation">Expected value (expectation)</a><span lang="zh-CN">期望值</span></dt>
+<dd>The probability-weighted mean of possible outcomes. A positive expectation does not guarantee a profitable trade.</dd></div><div id="variance" class="entry">
+<dt><a href="#variance">Variance</a><span lang="zh-CN">方差</span></dt>
+<dd>The expected squared deviation from the mean. An ordinary sample variance divides the sum of squared deviations by n − 1.</dd></div><div id="standard-deviation" class="entry">
+<dt><a href="#standard-deviation">Standard deviation (SD, ddof)</a><span lang="zh-CN">标准差与自由度修正</span></dt>
+<dd>The square root of variance. For n observations the divisor inside the root is n − ddof. Compare ddof = 1 with ddof = 0 before comparing ratios.</dd></div><div id="skewness" class="entry">
+<dt><a href="#skewness">Skewness</a><span lang="zh-CN">偏度</span></dt>
+<dd>The third standardized central moment. Negative skew can reflect occasional severe losses despite many small gains.</dd></div><div id="kurtosis" class="entry">
+<dt><a href="#kurtosis">Kurtosis and excess kurtosis</a><span lang="zh-CN">峰度与超额峰度</span></dt>
+<dd>The fourth standardized central moment is 3 for a normal distribution. Excess kurtosis subtracts 3. Check which convention a Sharpe test expects.</dd></div><div id="linear-regression" class="entry">
+<dt><a href="#linear-regression">Linear regression (OLS)</a><span lang="zh-CN">线性回归与普通最小二乘法</span></dt>
+<dd>OLS fits a linear combination of predictors by minimizing squared residuals. Coefficients describe conditional associations, not necessarily causes.</dd></div><div id="residual" class="entry">
+<dt><a href="#residual">Residual</a><span lang="zh-CN">残差</span></dt>
+<dd>Observed value minus fitted value. To test a new signal against an existing model, use errors from predictions made without fitting on those outcomes.</dd></div><div id="null-hypothesis" class="entry">
+<dt><a href="#null-hypothesis">Null hypothesis (H₀)</a><span lang="zh-CN">原假设</span></dt>
+<dd>A specific claim tested against an alternative, such as zero mean incremental return. Failing to reject it does not establish equality.</dd></div><div id="standard-error" class="entry">
+<dt><a href="#standard-error">Standard error (SE)</a><span lang="zh-CN">标准误</span></dt>
+<dd>The sampling standard deviation of an estimator. For an independent, identically distributed sample, the mean’s estimated SE is sample SD ÷ √n.</dd></div><div id="t-statistic" class="entry">
+<dt><a href="#t-statistic">t-statistic (t-value)</a><span lang="zh-CN">t 统计量</span></dt>
+<dd>Estimate minus its hypothesized value, divided by the estimate’s standard error. The reference distribution depends on the test assumptions.</dd></div><div id="p-value" class="entry">
+<dt><a href="#p-value">p-value</a><span lang="zh-CN">p 值</span></dt>
+<dd>Under the null and test assumptions, the probability of a statistic at least as extreme as observed in the specified tail or tails. It is not the probability the null is true.</dd></div><div id="confidence-interval" class="entry">
+<dt><a href="#confidence-interval">Confidence interval (CI)</a><span lang="zh-CN">置信区间</span></dt>
+<dd>Under the model, a 95% interval procedure covers the true parameter in 95% of repeated samples. Its width shows estimation uncertainty.</dd></div><div id="statistical-significance" class="entry">
+<dt><a href="#statistical-significance">Statistical significance (α)</a><span lang="zh-CN">统计显著性</span></dt>
+<dd>A test rejects the null when its p-value meets a preset level α. Choose the threshold and multiple-testing rule before seeing results.</dd></div><div id="economic-significance" class="entry">
+<dt><a href="#economic-significance">Economic significance</a><span lang="zh-CN">经济显著性</span></dt>
+<dd>Is the effect large enough to matter after costs, risk and capacity constraints? A precisely estimated gain of one basis point may be too small to trade.</dd></div><div id="statistical-power" class="entry">
+<dt><a href="#statistical-power">Statistical power (1 − β)</a><span lang="zh-CN">统计功效</span></dt>
+<dd>Probability of rejecting the null at a specified true alternative. State the effect size, sample design and significance level.</dd></div><div id="autocorrelation" class="entry">
+<dt><a href="#autocorrelation">Serial correlation (autocorrelation)</a><span lang="zh-CN">序列自相关</span></dt>
+<dd>Correlation between a series and its own lagged values. Adjacent five-day returns share four days, even if daily returns are independent.</dd></div><div id="effective-sample-size" class="entry">
+<dt><a href="#effective-sample-size">Effective sample size (ESS)</a><span lang="zh-CN">有效样本量</span></dt>
+<dd>The independent sample size giving comparable precision for a particular estimator. Dependence can make thousands of observations worth far fewer independent draws.</dd></div><div id="hac" class="entry">
+<dt><a href="#hac">Heteroskedasticity and autocorrelation consistent SE (HAC, Newey–West)</a><span lang="zh-CN">异方差与自相关稳健标准误</span></dt>
+<dd>Newey–West estimates uncertainty using weighted lagged covariances. Report lag choice and sensitivity. It does not remove look-ahead bias.</dd></div><div id="clustered-se" class="entry">
+<dt><a href="#clustered-se">Cluster-robust standard errors (clustered SE)</a><span lang="zh-CN">聚类稳健标准误</span></dt>
+<dd>Allow dependent errors within groups such as a date or issuer. Choose clusters to match shared shocks. Too few clusters weaken inference.</dd></div><div id="bootstrap" class="entry">
+<dt><a href="#bootstrap">Bootstrap</a><span lang="zh-CN">自助重抽样</span></dt>
+<dd>Repeatedly sample observed units with replacement and recompute a statistic. Resampling individual days can destroy time dependence.</dd></div><div id="block-bootstrap" class="entry">
+<dt><a href="#block-bootstrap">Block bootstrap</a><span lang="zh-CN">区块自助法</span></dt>
+<dd>Resample consecutive stretches of dates to retain local dependence. Resample all candidate returns together and vary block length as a check.</dd></div><div id="monte-carlo" class="entry">
+<dt><a href="#monte-carlo">Monte Carlo simulation</a><span lang="zh-CN">蒙特卡洛模拟</span></dt>
+<dd>Draw many possible outcomes from a specified model to estimate a distribution or probability. More runs reduce simulation noise, not model error.</dd></div><div id="permutation-test" class="entry">
+<dt><a href="#permutation-test">Permutation test</a><span lang="zh-CN">置换检验</span></dt>
+<dd>Reassign labels under a valid exchangeability assumption to form a null distribution. Unrestricted shuffling can erase sector or time dependence.</dd></div><div id="multiple-testing" class="entry">
+<dt><a href="#multiple-testing">Multiple hypothesis testing</a><span lang="zh-CN">多重假设检验</span></dt>
+<dd>Searching many hypotheses raises the chance of a false discovery. Count all tested variants, not only those reported.</dd></div><div id="fdr" class="entry">
+<dt><a href="#fdr">False discovery rate (FDR)</a><span lang="zh-CN">错误发现率</span></dt>
+<dd>Expected fraction of false positives among rejected hypotheses, with zero assigned when none are rejected. Benjamini–Hochberg controls it under suitable dependence assumptions.</dd></div><div id="bonferroni" class="entry">
+<dt><a href="#bonferroni">Bonferroni correction (FWER)</a><span lang="zh-CN">邦费罗尼校正</span></dt>
+<dd>For m tests, compare each valid p-value with α/m to bound the probability of any false rejection by α. This can be conservative.</dd></div><div id="reality-check" class="entry">
+<dt><a href="#reality-check">White’s Reality Check (RC)</a><span lang="zh-CN">怀特现实检验</span></dt>
+<dd>Uses a bootstrap over candidate performance differentials to test whether any strategy beats a benchmark in expectation after accounting for the search.</dd></div><div id="spa" class="entry">
+<dt><a href="#spa">Hansen’s Superior Predictive Ability test (SPA)</a><span lang="zh-CN">汉森优越预测能力检验</span></dt>
+<dd>Tests for a superior candidate against a benchmark using standardized loss differences and a bootstrap. Reduces sensitivity to poor alternatives relative to Reality Check.</dd></div></dl>
+<a class="top" href="#lookup">↑ Back to search</a></section><section id="subject-04" data-category="04">
+<h2><small>04</small> Validation and overfitting</h2><dl><div id="in-sample" class="entry">
+<dt><a href="#in-sample">In-sample (IS)</a><span lang="zh-CN">样本内</span></dt>
+<dd>Period or rows used to fit a model, select features or tune parameters. Performance here is optimistic because the fit has seen the outcomes.</dd></div><div id="out-of-sample" class="entry">
+<dt><a href="#out-of-sample">Out-of-sample (OOS)</a><span lang="zh-CN">样本外</span></dt>
+<dd>Data not used in fitting, feature selection or tuning, held out to estimate generalization. True OOS must also respect the information available at decision time.</dd></div><div id="training-set" class="entry">
+<dt><a href="#training-set">Training set</a><span lang="zh-CN">训练集</span></dt>
+<dd>Rows used to estimate model parameters. Preprocessing such as scaling, imputation and feature selection should be fit within training folds only.</dd></div><div id="validation-set" class="entry">
+<dt><a href="#validation-set">Validation set</a><span lang="zh-CN">验证集</span></dt>
+<dd>Data used to compare models and tune hyperparameters. Reusing it for many decisions leaks information and makes its error optimistic; a final test set should stay untouched.</dd></div><div id="test-set" class="entry">
+<dt><a href="#test-set">Test set</a><span lang="zh-CN">测试集</span></dt>
+<dd>Final unseen sample used once to report performance after model choices are frozen. Multiple peeks turn it into a validation set; if touched, report that fact.</dd></div><div id="holdout" class="entry">
+<dt><a href="#holdout">Holdout sample</a><span lang="zh-CN">留出样本</span></dt>
+<dd>A portion of data reserved from model development, often a final time block rather than a random split for time series. One split gives a noisy estimate; check sensitivity to the cutoff date.</dd></div><div id="cross-validation" class="entry">
+<dt><a href="#cross-validation">Cross-validation (CV)</a><span lang="zh-CN">交叉验证</span></dt>
+<dd>Split data into K folds, fit on K−1 and validate on the held-out fold, then average results; for time series or panels, respect time order with grouped, purged or embargoed splits. Fit preprocessing only inside training folds to avoid leakage.</dd></div><div id="grouped-k-fold" class="entry">
+<dt><a href="#grouped-k-fold">Grouped K-fold cross-validation</a><span lang="zh-CN">分组 K 折交叉验证</span></dt>
+<dd>Keep all rows from the same company, industry, date or other group in one fold, so related observations do not appear in both training and validation. Prevents group leakage and inflated validation scores; time series still need chronological splits and purging.</dd></div><div id="out-of-fold" class="entry">
+<dt><a href="#out-of-fold">Out-of-fold prediction (OOF)</a><span lang="zh-CN">折外预测（OOF）</span></dt>
+<dd>Each row’s prediction comes from the fold that did not train on that row. Used for stacking, calibration, threshold selection and less biased evaluation; not a substitute for a final test set and must avoid leakage across folds.</dd></div><div id="walk-forward" class="entry">
+<dt><a href="#walk-forward">Walk-forward validation</a><span lang="zh-CN">滚动前推验证（滚动回测）</span></dt>
+<dd>Repeatedly fit on past data using a rolling or expanding training window, forecast the next block, then move the origin forward and refit. Mirrors real deployment and preserves time order; compare against a no-skill benchmark.</dd></div><div id="rolling-window" class="entry">
+<dt><a href="#rolling-window">Rolling window</a><span lang="zh-CN">滚动窗口</span></dt>
+<dd>Fixed-length history that moves forward at each refit, dropping the oldest observations. Adapts to regime changes but may be too short to estimate stable parameters; length is a tuning choice.</dd></div><div id="expanding-window" class="entry">
+<dt><a href="#expanding-window">Expanding window</a><span lang="zh-CN">扩展窗口</span></dt>
+<dd>History starts at a fixed point and grows at each refit, keeping all past observations. Uses more data but can overweight stale regimes and grow slowly if the model is non-stationary.</dd></div><div id="purging" class="entry">
+<dt><a href="#purging">Purge (purging)</a><span lang="zh-CN">样本隔离（清洗）</span></dt>
+<dd>Remove training observations whose label windows overlap the validation or test period, preventing future outcomes from leaking into fitting. Needed when labels span multiple days; also purge overlapping rows across folds.</dd></div><div id="embargo" class="entry">
+<dt><a href="#embargo">Embargo</a><span lang="zh-CN">隔离期（禁运期）</span></dt>
+<dd>A buffer of periods dropped after a test fold before the next training fold begins. Reduces leakage from serial correlation or delayed data availability; its length is a modeling choice to justify.</dd></div><div id="cpcv" class="entry">
+<dt><a href="#cpcv">Combinatorial purged cross-validation (CPCV)</a><span lang="zh-CN">组合清除交叉验证</span></dt>
+<dd>Split the timeline into blocks, form many train/test combinations with purging and embargo, then aggregate paths of out-of-sample returns. Produces a distribution of results instead of one backtest; configurations must be reported.</dd></div><div id="cscv" class="entry">
+<dt><a href="#cscv">Combinatorially symmetric cross-validation (CSCV)</a><span lang="zh-CN">组合对称交叉验证</span></dt>
+<dd>Split the return matrix of trials into blocks, form symmetric train/test splits and compare ranks across halves to estimate backtest overfitting. Assumes the trials are representative of the search; results depend on block count.</dd></div><div id="psr" class="entry">
+<dt><a href="#psr">Probabilistic Sharpe ratio (PSR)</a><span lang="zh-CN">概率夏普比率</span></dt>
+<dd>Estimated probability that true Sharpe exceeds benchmark SR*: Φ((SR_hat − SR*)√(T−1) / √(1 − γ₃ SR_hat + (γ₄−1) SR_hat²/4)), where SR_hat and SR* use the same return frequency, γ₄ is raw kurtosis and T is the number of same-frequency returns. Assumes roughly stationary, non-autocorrelated returns and ignores the number of trials searched; unreliable with strong non-normality or autocorrelation.</dd></div><div id="dsr" class="entry">
+<dt><a href="#dsr">Deflated Sharpe ratio (DSR)</a><span lang="zh-CN">修正夏普比率（DSR）</span></dt>
+<dd>Adjusts PSR for multiple trials by raising the benchmark to the expected maximum Sharpe under the null given N trials and the variance of trial Sharpe estimates. Requires the full trial count and correlation structure; under-reporting trials overstates significance.</dd></div><div id="pbo" class="entry">
+<dt><a href="#pbo">Probability of backtest overfitting (PBO)</a><span lang="zh-CN">回测过拟合概率</span></dt>
+<dd>From CSCV splits, the share of combinations where the in-sample best strategy ranks below the median out of sample. Estimates selection risk across the trial set, not the failure probability of one deployed strategy.</dd></div><div id="data-leakage" class="entry">
+<dt><a href="#data-leakage">Data leakage (look-ahead bias)</a><span lang="zh-CN">数据泄漏（前视偏差）</span></dt>
+<dd>Information enters training or features that would not be available at decision time, such as restated financials, future labels or full-sample scaling. It inflates backtests and often hides in preprocessing and panel alignment.</dd></div><div id="survivorship-bias" class="entry">
+<dt><a href="#survivorship-bias">Survivorship bias</a><span lang="zh-CN">幸存者偏差</span></dt>
+<dd>Using only securities that survived to the present excludes delisted, merged or bankrupt names and can overstate returns. Reconstruct the historical universe including exits and handle missing returns explicitly.</dd></div><div id="overfitting" class="entry">
+<dt><a href="#overfitting">Overfitting</a><span lang="zh-CN">过拟合</span></dt>
+<dd>Fitting noise in the sample so that in-sample fit improves while out-of-sample performance degrades. More parameters, repeated testing and flexible models raise the risk; compare with simple baselines on untouched data.</dd></div><div id="negative-control" class="entry">
+<dt><a href="#negative-control">Negative control</a><span lang="zh-CN">阴性对照</span></dt>
+<dd>An input or test expected to show no effect, used to detect leakage, bugs or spurious significance. For example, predict returns using randomized or future-shifted labels; a strong signal warns of a pipeline error.</dd></div><div id="placebo" class="entry">
+<dt><a href="#placebo">Placebo test</a><span lang="zh-CN">安慰剂检验</span></dt>
+<dd>Swap the treatment with a fake version, such as random entry dates or unrelated firms, and rerun the same pipeline. If the fake version looks profitable, the design or execution likely has a problem.</dd></div><div id="experiment-ledger" class="entry">
+<dt><a href="#experiment-ledger">Experiment ledger (trial log)</a><span lang="zh-CN">试验台账</span></dt>
+<dd>A dated record of every tested hypothesis, dataset, code version, metric and result, including failed runs. Needed for honest multiple-testing adjustments and reproducibility; retroactive logs lose credibility.</dd></div></dl>
+<a class="top" href="#lookup">↑ Back to search</a></section><section id="subject-05" data-category="05">
+<h2><small>05</small> Portfolio returns</h2><dl><div id="simple-return" class="entry">
+<dt><a href="#simple-return">Simple return</a><span lang="zh-CN">简单收益率</span></dt>
+<dd>(Ending value + cash distributions) / starting value − 1, with no external flows. Do not count dividends twice.</dd></div><div id="log-return" class="entry">
+<dt><a href="#log-return">Log return</a><span lang="zh-CN">对数收益率</span></dt>
+<dd>ln(1 + simple return). Add across time for the same asset, not across portfolio holdings.</dd></div><div id="total-return" class="entry">
+<dt><a href="#total-return">Total return</a><span lang="zh-CN">总回报率</span></dt>
+<dd>Includes price changes and reinvested distributions. Compare against a total-return benchmark with the same tax convention.</dd></div><div id="cumulative-return" class="entry">
+<dt><a href="#cumulative-return">Cumulative return</a><span lang="zh-CN">累计收益率</span></dt>
+<dd>Multiply all period growth factors (1 + r), then subtract 1. A 10% rise and a 10% fall leave a 1% loss.</dd></div><div id="arithmetic-return" class="entry">
+<dt><a href="#arithmetic-return">Arithmetic mean return</a><span lang="zh-CN">算术平均收益率</span></dt>
+<dd>Sum of returns divided by the number of periods. Multiplying by periods per year does not give compounded growth.</dd></div><div id="cagr" class="entry">
+<dt><a href="#cagr">Compound annual growth rate (CAGR) · Annualized return</a><span lang="zh-CN">年化复合收益率</span></dt>
+<dd>(Ending NAV / starting NAV)^(1 / years) − 1 for positive, flow-adjusted net asset values. Short spans can exaggerate growth.</dd></div><div id="nav" class="entry">
+<dt><a href="#nav">Net asset value (NAV)</a><span lang="zh-CN">净资产值与单位净值</span></dt>
+<dd>Assets less liabilities. Divide by outstanding units for NAV per unit, adjusting for distributions when measuring performance.</dd></div><div id="gross-return" class="entry">
+<dt><a href="#gross-return">Gross return</a><span lang="zh-CN">毛收益率</span></dt>
+<dd>Return before the specified expenses. State whether trading costs or only management fees are excluded.</dd></div><div id="net-return" class="entry">
+<dt><a href="#net-return">Net return</a><span lang="zh-CN">净收益率</span></dt>
+<dd>Return after stated costs. Compound net period returns rather than subtracting summed fees from CAGR.</dd></div><div id="benchmark" class="entry">
+<dt><a href="#benchmark">Benchmark</a><span lang="zh-CN">业绩比较基准</span></dt>
+<dd>A preselected reference portfolio or index. Match currency, dates, dividends and investable universe to the mandate.</dd></div><div id="active-return" class="entry">
+<dt><a href="#active-return">Active return · Benchmark excess return</a><span lang="zh-CN">主动收益率与相对基准超额收益率</span></dt>
+<dd>Portfolio return minus benchmark return over the same period. For Sharpe, excess return instead uses the risk-free rate.</dd></div><div id="relative-wealth" class="entry">
+<dt><a href="#relative-wealth">Relative wealth</a><span lang="zh-CN">相对净值</span></dt>
+<dd>Divide normalized portfolio NAV by normalized benchmark NAV. A gain of 20% versus 10% means 9.09% relative growth, a 10 percentage point spread.</dd></div><div id="alpha" class="entry">
+<dt><a href="#alpha">Regression alpha (α)</a><span lang="zh-CN">回归阿尔法</span></dt>
+<dd>Intercept in a return regression on specified risk factors, often using excess returns. Its size depends on the model and frequency.</dd></div><div id="beta" class="entry">
+<dt><a href="#beta">Market beta (β)</a><span lang="zh-CN">市场贝塔</span></dt>
+<dd>In a single-factor regression, covariance of portfolio and market excess returns divided by market excess return variance. Measures sensitivity, not correlation alone.</dd></div><div id="quantile-return" class="entry">
+<dt><a href="#quantile-return">Quantile return · Quantile analysis</a><span lang="zh-CN">分层收益率与分组回测</span></dt>
+<dd>Sort by score at each formation date and measure each bucket’s subsequent return. Specify weights, tie rules and holding period.</dd></div><div id="monotonicity" class="entry">
+<dt><a href="#monotonicity">Monotonicity</a><span lang="zh-CN">分层单调性</span></dt>
+<dd>Do returns rise across ordered score buckets? Report adjacent reversals as well as rank correlation between bucket number and mean return.</dd></div><div id="long-return" class="entry">
+<dt><a href="#long-return">Long return</a><span lang="zh-CN">多头收益率</span></dt>
+<dd>Return from buying the selected stocks. Report the benchmark separately to distinguish market gains from selection gains.</dd></div><div id="long-excess" class="entry">
+<dt><a href="#long-excess">Long excess return</a><span lang="zh-CN">多头超额收益率</span></dt>
+<dd>Long portfolio return minus the chosen benchmark. This isolates the comparison available to a long-only investor.</dd></div><div id="short-return" class="entry">
+<dt><a href="#short-return">Short return</a><span lang="zh-CN">空头收益率</span></dt>
+<dd>Distinguish the low-score stocks’ raw return from short trade P&amp;L. A 6% fall gives a 6% gross gain on initial short notional before costs.</dd></div><div id="long-short" class="entry">
+<dt><a href="#long-short">Long–short spread (L/S)</a><span lang="zh-CN">多空价差</span></dt>
+<dd>High-score return minus low-score return. A 4% spread per unit long and unit short is 2% of gross exposure before costs.</dd></div><div id="top-k-return" class="entry">
+<dt><a href="#top-k-return">Top-K return</a><span lang="zh-CN">前 K 名组合收益率</span></dt>
+<dd>Return on the K highest scores using stated weights. Unlike Precision@K it reflects the size of gains and losses.</dd></div><div id="replacement-spread" class="entry">
+<dt><a href="#replacement-spread">Entrants minus exits</a><span lang="zh-CN">换入换出收益差</span></dt>
+<dd>Compare next-period returns of names added versus removed on the same date. With equal weights, multiply by the replaced fraction for portfolio impact.</dd></div><div id="win-rate" class="entry">
+<dt><a href="#win-rate">Win rate · Hit rate</a><span lang="zh-CN">胜率</span></dt>
+<dd>Profitable observations divided by eligible trades or periods. Specify the unit and treatment of breakeven trades.</dd></div><div id="payoff-ratio" class="entry">
+<dt><a href="#payoff-ratio">Payoff ratio</a><span lang="zh-CN">盈亏比</span></dt>
+<dd>Mean winning trade divided by the absolute mean losing trade, using the same profit units. Undefined without both groups.</dd></div><div id="profit-factor" class="entry">
+<dt><a href="#profit-factor">Profit factor (PF)</a><span lang="zh-CN">盈利因子</span></dt>
+<dd>Sum of trade gains divided by absolute sum of trade losses. Unlike payoff ratio it reflects how often each occurs. No losses means a zero denominator.</dd></div><div id="expectancy" class="entry">
+<dt><a href="#expectancy">Trade expectancy</a><span lang="zh-CN">单笔期望盈亏</span></dt>
+<dd>Win probability × average gain − loss probability × average loss magnitude. A 60% chance of +1% and 40% of −2% gives −0.2%.</dd></div></dl>
+<a class="top" href="#lookup">↑ Back to search</a></section><section id="subject-06" data-category="06">
+<h2><small>06</small> Risk</h2><dl><div id="volatility" class="entry">
+<dt><a href="#volatility">Volatility (annualized)</a><span lang="zh-CN">波动率（年化）</span></dt>
+<dd>Sample standard deviation of periodic returns, often multiplied by √N for N periods per year. It treats upside and downside equally; use the same return frequency, ddof and annualization when comparing.</dd></div><div id="downside-deviation" class="entry">
+<dt><a href="#downside-deviation">Downside deviation</a><span lang="zh-CN">下行偏差</span></dt>
+<dd>Square root of the average squared shortfall below a target return (MAR), counting only periods below target; other periods contribute 0. Specify whether the divisor is all periods or only downside periods.</dd></div><div id="max-drawdown" class="entry">
+<dt><a href="#max-drawdown">Maximum drawdown (MDD)</a><span lang="zh-CN">最大回撤</span></dt>
+<dd>Largest peak-to-trough decline in a NAV or wealth index: max over t of 1 − W_t / running peak. Returns a positive loss magnitude (for example 20% = 0.20).</dd></div><div id="drawdown-duration" class="entry">
+<dt><a href="#drawdown-duration">Drawdown duration</a><span lang="zh-CN">回撤持续期</span></dt>
+<dd>Time from a NAV peak until it regains that peak, covering both the decline and recovery; time below the prior peak. Report in trading days or months and distinguish ongoing drawdowns.</dd></div><div id="recovery-time" class="entry">
+<dt><a href="#recovery-time">Recovery time</a><span lang="zh-CN">恢复时间</span></dt>
+<dd>Time from the drawdown trough back to the previous peak NAV. It excludes the decline phase and is undefined if the peak is never regained within the sample.</dd></div><div id="sharpe" class="entry">
+<dt><a href="#sharpe">Sharpe ratio</a><span lang="zh-CN">夏普比率</span></dt>
+<dd>Mean excess return over the risk-free rate divided by standard deviation of excess returns, usually annualized by √N; excess return uses the same period&#x27;s risk-free rate. Not meaningful if returns are severely non-normal or autocorrelated.</dd></div><div id="sortino" class="entry">
+<dt><a href="#sortino">Sortino ratio</a><span lang="zh-CN">索提诺比率</span></dt>
+<dd>Mean return minus the minimum acceptable return (MAR), divided by downside deviation below MAR. Unlike Sharpe, upside volatility does not increase the denominator; state the MAR, downside-deviation divisor and annualization.</dd></div><div id="calmar" class="entry">
+<dt><a href="#calmar">Calmar ratio</a><span lang="zh-CN">卡玛比率</span></dt>
+<dd>Annualized return divided by maximum drawdown over the same window, often using the prior 3 years. A high ratio can be driven by one benign drawdown window; compare with Sortino and drawdown duration.</dd></div><div id="ir" class="entry">
+<dt><a href="#ir">Information ratio (IR)</a><span lang="zh-CN">信息比率</span></dt>
+<dd>Annualized mean active return (portfolio minus benchmark) divided by annualized tracking error; both use the same return frequency and period. Unlike Sharpe, which uses returns over the risk-free rate, IR measures consistency of benchmark-relative performance; it is the Sharpe ratio of the active-return series, not absolute skill.</dd></div><div id="tracking-error" class="entry">
+<dt><a href="#tracking-error">Tracking error (active risk)</a><span lang="zh-CN">跟踪误差（主动风险）</span></dt>
+<dd>Standard deviation of active returns (portfolio return minus benchmark return), often annualized by √N. Distinguish ex-post realized tracking error from ex-ante predicted risk.</dd></div><div id="var" class="entry">
+<dt><a href="#var">Value at risk (VaR)</a><span lang="zh-CN">风险价值</span></dt>
+<dd>For a given horizon and confidence level, a quantile loss threshold under the stated model. With discrete distributions, P(L &gt; VaR) can be strictly below 1 − confidence depending on quantile interpolation and strict versus non-strict inequalities. State the method, horizon and confidence; it says nothing about the size of losses beyond VaR.</dd></div><div id="cvar" class="entry">
+<dt><a href="#cvar">Conditional VaR / Expected shortfall (CVaR, ES)</a><span lang="zh-CN">条件风险价值（期望损失，CVaR/ES）</span></dt>
+<dd>Expected loss in the worst 1 − confidence tail, i.e., average loss beyond VaR when the loss distribution is continuous. It is more tail-sensitive than VaR but still model- and horizon-dependent.</dd></div><div id="tail-ratio" class="entry">
+<dt><a href="#tail-ratio">Tail ratio</a><span lang="zh-CN">尾部比率</span></dt>
+<dd>Often right-tail return quantile divided by absolute left-tail return quantile at the same percentile, such as 95th / |5th|. Values above 1 indicate larger right-tail moves; definitions and return frequency must be stated.</dd></div><div id="risk-attribution" class="entry">
+<dt><a href="#risk-attribution">Risk attribution</a><span lang="zh-CN">风险归因</span></dt>
+<dd>Decompose total portfolio risk (for example volatility or tracking error) into contributions from factors, industries, securities or active decisions, using a stated risk model and covariance matrix. Contributions can be equal, negative or change with weights.</dd></div><div id="risk-contribution" class="entry">
+<dt><a href="#risk-contribution">Risk contribution</a><span lang="zh-CN">风险贡献</span></dt>
+<dd>For portfolio volatility, asset i contributes w_i × (Σw)_i / σ_p, where marginal risk is (Σw)_i / σ_p; contributions sum to total volatility. Negative contributions arise from hedges or negative correlation.</dd></div><div id="exposure" class="entry">
+<dt><a href="#exposure">Exposure</a><span lang="zh-CN">暴露（敞口）</span></dt>
+<dd>Size of a position or sensitivity to a risk source, stated in currency, percent of NAV or regression units. Gross exposure ignores sign; net exposure nets longs and shorts. Do not confuse a notional position with market-value exposure.</dd></div><div id="stress-test" class="entry">
+<dt><a href="#stress-test">Stress test</a><span lang="zh-CN">压力测试</span></dt>
+<dd>Apply specified severe but plausible scenarios (historical episodes or hypothetical shocks) to portfolio positions and assumptions. Report losses, assumptions and how hedges and liquidity behave, not a probability-weighted forecast.</dd></div><div id="downside-beta" class="entry">
+<dt><a href="#downside-beta">Downside beta</a><span lang="zh-CN">下行贝塔</span></dt>
+<dd>Market beta estimated only on days when the market falls (or below a threshold): covariance of portfolio and market returns in those states divided by market return variance in those states. It measures asymmetric sensitivity, not total beta.</dd></div></dl>
+<a class="top" href="#lookup">↑ Back to search</a></section><section id="subject-07" data-category="07">
+<h2><small>07</small> Execution and capacity</h2><dl><div id="turnover" class="entry">
+<dt><a href="#turnover">Portfolio turnover</a><span lang="zh-CN">组合换手率</span></dt>
+<dd>Trading activity over a period: one convention is min(purchases, sales) divided by average NAV; twice that is common when counting both buys and sells. With external flows or building a position, buys and sells need not match, so two-way turnover is not always twice one-way; state convention, denominator and period.</dd></div><div id="one-way-turnover" class="entry">
+<dt><a href="#one-way-turnover">One-way turnover</a><span lang="zh-CN">单边换手率</span></dt>
+<dd>Turnover counting only the smaller of buys and sells, or half of total traded value, so a full switch from equal-weight A to B is 100% when buys equal sells and no external flows occur. Check the denominator (average or beginning NAV) and whether initial funding is included.</dd></div><div id="two-way-turnover" class="entry">
+<dt><a href="#two-way-turnover">Two-way turnover</a><span lang="zh-CN">双边换手率</span></dt>
+<dd>Total buys plus sells divided by NAV; equals twice one-way turnover only when buys equal sells and both use the same denominator and period. A 100% one-way full switch is 200% two-way under that ideal convention. Never compare one-way and two-way numbers without converting.</dd></div><div id="transaction-cost" class="entry">
+<dt><a href="#transaction-cost">Transaction cost</a><span lang="zh-CN">交易成本</span></dt>
+<dd>All costs of executing and settling a trade: explicit fees and commissions plus implicit costs such as bid–ask spread, slippage, market impact and delay. State whether taxes, financing and opportunity costs are included.</dd></div><div id="breakeven-cost" class="entry">
+<dt><a href="#breakeven-cost">Breakeven cost</a><span lang="zh-CN">盈亏平衡成本</span></dt>
+<dd>Level of transaction cost, per unit of turnover or round trip, at which net return or benchmark-relative excess return falls to zero over a stated period. State one-way or two-way turnover, cost units, benchmark and whether costs compound or vary with order size.</dd></div><div id="bid-ask-spread" class="entry">
+<dt><a href="#bid-ask-spread">Bid–ask spread</a><span lang="zh-CN">买卖价差</span></dt>
+<dd>Best ask minus best bid, often quoted in currency or basis points of mid-price. Relative to mid-price, a round-trip market order pays approximately one full spread; effective spreads can differ from quoted spreads.</dd></div><div id="commission" class="entry">
+<dt><a href="#commission">Commission</a><span lang="zh-CN">佣金</span></dt>
+<dd>Explicit fee charged per trade, often a percentage of notional with a minimum ticket charge. Add taxes and exchange fees separately; commission is only one part of total transaction cost.</dd></div><div id="slippage" class="entry">
+<dt><a href="#slippage">Slippage</a><span lang="zh-CN">滑点</span></dt>
+<dd>Difference between expected or arrival price and actual execution price, often in basis points; signed positive for a worse fill. It can come from delay, spread and impact, and should be measured against a stated benchmark price.</dd></div><div id="market-impact" class="entry">
+<dt><a href="#market-impact">Market impact</a><span lang="zh-CN">市场冲击</span></dt>
+<dd>Price movement caused by one&#x27;s own trading, increasing with order size relative to liquidity and speed. Temporary impact decays after trading; permanent impact persists. Estimate from own fills or models, not from total price moves.</dd></div><div id="implementation-shortfall" class="entry">
+<dt><a href="#implementation-shortfall">Implementation shortfall (IS)</a><span lang="zh-CN">实施落差</span></dt>
+<dd>Paper portfolio return minus realized portfolio return from decision to completion, including delay, impact, fees and opportunity cost of unfilled shares. Often expressed in basis points of decision-time value.</dd></div><div id="fill-rate" class="entry">
+<dt><a href="#fill-rate">Fill rate</a><span lang="zh-CN">成交率</span></dt>
+<dd>Executed shares or value divided by ordered shares or value over the stated window; partial fills count proportionally. Report by order type, urgency and price limit, because cancel rates and unfilled opportunity cost differ.</dd></div><div id="participation-rate" class="entry">
+<dt><a href="#participation-rate">Participation rate</a><span lang="zh-CN">参与率</span></dt>
+<dd>Your traded volume divided by market volume in the same security and time window, usually in percent. High participation consumes liquidity and raises impact; denominator must exclude or include your own volume consistently.</dd></div><div id="adv" class="entry">
+<dt><a href="#adv">Average daily volume (ADV)</a><span lang="zh-CN">日均成交量</span></dt>
+<dd>Average shares or notional traded per day over a stated lookback, such as 20 or 60 trading days. ADV is a liquidity input, not a capacity limit; report currency, venue and whether recent outliers were excluded.</dd></div><div id="capacity" class="entry">
+<dt><a href="#capacity">Strategy capacity</a><span lang="zh-CN">策略容量</span></dt>
+<dd>Maximum assets a strategy can manage before expected net-of-cost return falls below a target or risk limit, given its universe, turnover and execution constraints. Capacity is strategy- and cost-assumption-specific, not a fixed market number.</dd></div><div id="days-to-liquidate" class="entry">
+<dt><a href="#days-to-liquidate">Days to liquidate (DTL)</a><span lang="zh-CN">清仓天数</span></dt>
+<dd>Position size divided by an assumed daily liquidation volume, often ADV × participation cap. It measures exit time under a liquidity assumption; stressed ADV or overlapping exits can make actual DTL much longer.</dd></div><div id="concentration" class="entry">
+<dt><a href="#concentration">Portfolio concentration</a><span lang="zh-CN">组合集中度</span></dt>
+<dd>How heavily the portfolio relies on a few securities, industries or factors; measure with top-N weight, HHI, effective holdings or active-weight limits. High concentration can raise idiosyncratic risk and liquidation time.</dd></div><div id="hhi" class="entry">
+<dt><a href="#hhi">Herfindahl–Hirschman index (HHI)</a><span lang="zh-CN">赫芬达尔-赫希曼指数</span></dt>
+<dd>Sum of squared portfolio weights, Σw_i², using fractional weights. For weights in percent, divide by 10,000 to convert to 0–1; equal weights across N names give 1/N. Long and short positions and cash treatment must be specified.</dd></div><div id="effective-number-of-holdings" class="entry">
+<dt><a href="#effective-number-of-holdings">Effective number of holdings (ENH)</a><span lang="zh-CN">有效持仓数</span></dt>
+<dd>Reciprocal of HHI, 1 / Σw_i², for fractional weights. Equal weight in N names gives N; unequal weights reduce ENH. It reflects weight dispersion, not the number of names or factor diversification.</dd></div><div id="factor-exposure" class="entry">
+<dt><a href="#factor-exposure">Factor exposure</a><span lang="zh-CN">因子暴露</span></dt>
+<dd>Portfolio sensitivity to a risk factor, such as beta to a market factor or loading from a factor model. Weighted factor scores are not the same as regression loadings; state the factor definitions, model and benchmark.</dd></div><div id="suspension" class="entry">
+<dt><a href="#suspension">Trading suspension</a><span lang="zh-CN">停牌</span></dt>
+<dd>Exchange halts trading in a security for a period, often pending news or review. Suspended holdings cannot be traded at market prices and NAV valuation may use stale or adjusted prices; model exit plans accordingly.</dd></div><div id="delisting" class="entry">
+<dt><a href="#delisting">Delisting</a><span lang="zh-CN">退市</span></dt>
+<dd>Removal of a security from an exchange, which can involve a final trading period, a delisting board, cash settlement or a total loss. Backtests must apply the actual delisting return and timeline, not just drop the stock.</dd></div><div id="price-limit" class="entry">
+<dt><a href="#price-limit">Daily price limit (limit up/down)</a><span lang="zh-CN">涨跌停限制</span></dt>
+<dd>Exchange rule capping daily price moves at a band around a reference price, with board, risk-warning and IPO exceptions. At limit up, buys may not fill; at limit down, sells may not fill, so backtests must not assume execution at the limit price.</dd></div><div id="t-plus-one" class="entry">
+<dt><a href="#t-plus-one">T+1 trading and settlement rule</a><span lang="zh-CN">T+1 交易与结算制度</span></dt>
+<dd>T+1 commonly means shares bought on day T cannot be sold until T+1, while cash settlement may also occur on T+1; China A-shares combine T+1 selling for stocks with T+1 cash withdrawal. State the market and whether T+1 applies to selling, settlement or both.</dd></div></dl>
+<a class="top" href="#lookup">↑ Back to search</a></section><section id="subject-08" data-category="08">
+<h2><small>08</small> Alternative data</h2><dl><div id="coverage" class="entry">
+<dt><a href="#coverage">Universe coverage</a><span lang="zh-CN">股票池覆盖率</span></dt>
+<dd>Stocks with a usable observation divided by eligible stocks at that time. Report monitoring coverage separately from the share with an event.</dd></div><div id="temporal-coverage" class="entry">
+<dt><a href="#temporal-coverage">Temporal coverage</a><span lang="zh-CN">时间覆盖率</span></dt>
+<dd>Observed periods divided by expected periods on the specified calendar. Report the longest gap too.</dd></div><div id="source-coverage" class="entry">
+<dt><a href="#source-coverage">Source coverage</a><span lang="zh-CN">数据源覆盖率</span></dt>
+<dd>Usable sources divided by sources expected to report. Adding a feed can raise counts without any change in attention.</dd></div><div id="event-count" class="entry">
+<dt><a href="#event-count">Event count</a><span lang="zh-CN">事件数</span></dt>
+<dd>Count occurrences under a stated event rule and time window. Five posts may describe one order.</dd></div><div id="independent-event-count" class="entry">
+<dt><a href="#independent-event-count">Independent event count</a><span lang="zh-CN">独立事件数</span></dt>
+<dd>Count distinct underlying events after grouping reposts and updates. Even separate events can share a common shock.</dd></div><div id="missing-rate" class="entry">
+<dt><a href="#missing-rate">Missing rate</a><span lang="zh-CN">缺失率</span></dt>
+<dd>Missing observations divided by expected observations. An observed zero is valid. Exclude ineligible observations from the denominator.</dd></div><div id="mcar" class="entry">
+<dt><a href="#mcar">Missing completely at random (MCAR)</a><span lang="zh-CN">完全随机缺失</span></dt>
+<dd>The probability of missingness depends on neither observed nor unobserved values. A random file loss could qualify.</dd></div><div id="mar" class="entry">
+<dt><a href="#mar">Missing at random (MAR)</a><span lang="zh-CN">条件随机缺失</span></dt>
+<dd>Given observed variables, missingness no longer depends on the missing value. The assumption depends on which variables are observed.</dd></div><div id="mnar" class="entry">
+<dt><a href="#mnar">Missing not at random (MNAR)</a><span lang="zh-CN">非随机缺失</span></dt>
+<dd>Missingness still depends on unobserved values after conditioning on observed information. Test plausible scenarios for the missing cases.</dd></div><div id="selection-bias" class="entry">
+<dt><a href="#selection-bias">Sample selection bias</a><span lang="zh-CN">样本选择偏差</span></dt>
+<dd>The inclusion rule changes the relationship being estimated. Studying only discussed stocks may not answer a market-wide question.</dd></div><div id="coverage-bias" class="entry">
+<dt><a href="#coverage-bias">Coverage bias</a><span lang="zh-CN">覆盖偏差</span></dt>
+<dd>Compare coverage by size, sector and period. A feed concentrated in large firms can make a signal look more representative than it is.</dd></div><div id="pit" class="entry">
+<dt><a href="#pit">Point-in-time data (PIT)</a><span lang="zh-CN">时点可得数据</span></dt>
+<dd>Rebuild each decision using only the data versions and universe known then. Later corrections apply from their availability date.</dd></div><div id="latency" class="entry">
+<dt><a href="#latency">Data latency</a><span lang="zh-CN">数据延迟</span></dt>
+<dd>Time from a specified event or publication to usable receipt. State the starting timestamp and time zone.</dd></div><div id="freshness" class="entry">
+<dt><a href="#freshness">Data freshness</a><span lang="zh-CN">数据新鲜度</span></dt>
+<dd>At decision time, measure the age of the latest available observation. A fast feed can still deliver old information.</dd></div><div id="revision-rate" class="entry">
+<dt><a href="#revision-rate">Revision rate</a><span lang="zh-CN">修订率</span></dt>
+<dd>Share of original records revised at least once within a fixed follow-up window. Compare records of the same age.</dd></div><div id="entity-resolution" class="entry">
+<dt><a href="#entity-resolution">Entity resolution accuracy</a><span lang="zh-CN">实体匹配准确率</span></dt>
+<dd>Correct company or security matches divided by labeled cases evaluated. Report abstentions and ambiguous names separately.</dd></div><div id="feature-drift" class="entry">
+<dt><a href="#feature-drift">Feature drift</a><span lang="zh-CN">特征分布漂移</span></dt>
+<dd>Compare a feature’s distribution in a recent window with a reference window. Check for feed changes before attributing shifts to investors.</dd></div><div id="lead-lag" class="entry">
+<dt><a href="#lead-lag">Lead–lag relationship</a><span lang="zh-CN">领先滞后关系</span></dt>
+<dd>Compare a signal with returns before and after its timestamp. A burst of posts may follow a rally. Timing alone cannot establish causality.</dd></div><div id="novelty" class="entry">
+<dt><a href="#novelty">Information novelty</a><span lang="zh-CN">信息新颖度</span></dt>
+<dd>One proxy is one minus the highest similarity to prior reports in a fixed window. New wording can still repeat an old fact.</dd></div><div id="incremental-power" class="entry">
+<dt><a href="#incremental-power">Incremental predictive power</a><span lang="zh-CN">增量预测能力</span></dt>
+<dd>Compare a baseline with and without the new data on identical out-of-sample rows. For loss, report baseline loss minus augmented loss.</dd></div><div id="attention" class="entry">
+<dt><a href="#attention">Investor attention</a><span lang="zh-CN">投资者关注度</span></dt>
+<dd>One proxy is log(1 + mentions) per stock per period. Count zero only while monitoring is known to work.</dd></div><div id="abnormal-attention" class="entry">
+<dt><a href="#abnormal-attention">Abnormal attention</a><span lang="zh-CN">异常关注度</span></dt>
+<dd>Subtract the stock’s prior-window mean attention and divide by its prior standard deviation. Flag zero variance or too little history.</dd></div><div id="first-mention" class="entry">
+<dt><a href="#first-mention">First mention</a><span lang="zh-CN">首次提及</span></dt>
+<dd>First observed reference after a defined quiet period. The start of an archive does not establish the first public mention.</dd></div><div id="net-sentiment" class="entry">
+<dt><a href="#net-sentiment">Net sentiment</a><span lang="zh-CN">净情绪</span></dt>
+<dd>One convention is (bullish − bearish) / classified views, including neutral views in the denominator. No classified views means missing.</dd></div><div id="sentiment-change" class="entry">
+<dt><a href="#sentiment-change">Sentiment change</a><span lang="zh-CN">情绪变化</span></dt>
+<dd>Current minus prior sentiment on comparable samples. A change in participating groups can move the average.</dd></div><div id="disagreement" class="entry">
+<dt><a href="#disagreement">Opinion disagreement</a><span lang="zh-CN">观点分歧度</span></dt>
+<dd>Measure dispersion of signed views. An even bullish–bearish split and unanimous neutrality can have the same mean but different spreads.</dd></div><div id="consensus" class="entry">
+<dt><a href="#consensus">Bullish consensus</a><span lang="zh-CN">看多一致度</span></dt>
+<dd>Bullish views divided by classified views. Report independent contributors too. One author repeating a claim is weak evidence of consensus.</dd></div><div id="diffusion" class="entry">
+<dt><a href="#diffusion">Information diffusion</a><span lang="zh-CN">信息扩散</span></dt>
+<dd>Track distinct groups reached and elapsed time to the kth group. Reposts indicate reach but do not independently confirm the news.</dd></div><div id="time-decay" class="entry">
+<dt><a href="#time-decay">Exponential time decay</a><span lang="zh-CN">指数时间衰减</span></dt>
+<dd>An event of age a receives weight 2^(−a/h), where h is the half-life in the same time units. Two half-lives leave one quarter.</dd></div><div id="event-study" class="entry">
+<dt><a href="#event-study">Event study</a><span lang="zh-CN">事件研究法</span></dt>
+<dd>Align observations at an event and compare outcomes with a benchmark around it. Cluster related events and check pre-event moves.</dd></div><div id="car" class="entry">
+<dt><a href="#car">Cumulative abnormal return (CAR)</a><span lang="zh-CN">累计异常收益</span></dt>
+<dd>Sum actual minus expected returns across an event window. Specify the expected-return model. This is an arithmetic sum, not compounded wealth.</dd></div></dl>
+<a class="top" href="#lookup">↑ Back to search</a></section><section id="subject-09" data-category="09">
+<h2><small>09</small> Fundamentals</h2><dl><div id="cash-flow-to-assets" class="entry">
+<dt><a href="#cash-flow-to-assets">Cash flow to assets</a><span lang="zh-CN">现金流资产比</span></dt>
+<dd>Operating cash flow divided by average total assets, often using period-end assets in practice. A higher value suggests more internal cash generation; banks and firms with seasonal working capital need sector-aware comparison.</dd></div><div id="earnings-cash-support" class="entry">
+<dt><a href="#earnings-cash-support">Earnings cash support</a><span lang="zh-CN">利润现金支撑</span></dt>
+<dd>(Operating cash flow − net income) / period-end total assets under this handbook’s convention. Positive when cash generation exceeds accounting profit and negative when accruals are high; it is the opposite sign of the accruals ratio. Scale and sector matter.</dd></div><div id="cash-conversion" class="entry">
+<dt><a href="#cash-conversion">Cash conversion ratio (CFO / net income)</a><span lang="zh-CN">现金转换比</span></dt>
+<dd>Operating cash flow divided by net income. A ratio near or above 1 suggests earnings are backed by cash, but losses, negative denominators and one-off working-capital swings make it unstable; do not confuse it with earnings cash support scaled by assets.</dd></div><div id="accruals" class="entry">
+<dt><a href="#accruals">Accruals</a><span lang="zh-CN">应计利润</span></dt>
+<dd>Net income minus operating cash flow, often scaled by average total assets; high accruals indicate earnings less backed by cash. Use cash-flow or balance-sheet definitions consistently and watch for accounting changes and sector norms.</dd></div><div id="roa" class="entry">
+<dt><a href="#roa">Return on assets (ROA)</a><span lang="zh-CN">总资产收益率（ROA）</span></dt>
+<dd>Net income divided by average total assets, or operating profit under an alternative numerator convention. Higher is generally better; leverage, intangible assets and financial firms distort comparability.</dd></div><div id="rd-intensity" class="entry">
+<dt><a href="#rd-intensity">R&amp;D intensity</a><span lang="zh-CN">研发投入强度</span></dt>
+<dd>Research and development expense divided by revenue or total assets. Accounting rules differ on capitalization, and missing R&amp;D is not zero; compare within industry and over time.</dd></div><div id="operating-growth" class="entry">
+<dt><a href="#operating-growth">Operating growth</a><span lang="zh-CN">经营增长</span></dt>
+<dd>Growth in revenue or operating income, stated year over year or as a multi-year CAGR. Use comparable accounting periods and currency; acquisitions, divestitures and base effects can exaggerate growth.</dd></div><div id="peer-pairing" class="entry">
+<dt><a href="#peer-pairing">Peer pairing (matched comparison)</a><span lang="zh-CN">配对比较（同业匹配）</span></dt>
+<dd>Compare a company with matched peers on industry, size or other characteristics, using the same metric definitions and period. Matching controls only measured attributes; small peer groups and classification lag can bias differences.</dd></div><div id="gross-margin" class="entry">
+<dt><a href="#gross-margin">Gross margin</a><span lang="zh-CN">毛利率</span></dt>
+<dd>(Revenue − cost of goods sold) / revenue. Gross margin depends heavily on industry; falling margins can reflect pricing pressure, input costs or product mix, not necessarily weak demand.</dd></div><div id="operating-margin" class="entry">
+<dt><a href="#operating-margin">Operating margin</a><span lang="zh-CN">营业利润率</span></dt>
+<dd>Operating income divided by revenue. Operating income is not identical to EBIT: interest, investment income, non-operating and non-recurring items can differ by accounting classification, so adjust before comparing with EBIT or pre-interest-and-tax profitability.</dd></div><div id="roe" class="entry">
+<dt><a href="#roe">Return on equity (ROE)</a><span lang="zh-CN">净资产收益率（ROE）</span></dt>
+<dd>Net income divided by average shareholders&#x27; equity. Higher leverage can lift ROE without improving operations; negative equity makes the ratio meaningless.</dd></div><div id="roic" class="entry">
+<dt><a href="#roic">Return on invested capital (ROIC)</a><span lang="zh-CN">投入资本回报率（ROIC）</span></dt>
+<dd>Net operating profit after tax divided by invested capital (debt plus equity, less excess cash under the chosen convention). Compare with the cost of capital; adjustments for leases, intangibles and cash vary widely.</dd></div><div id="asset-turnover" class="entry">
+<dt><a href="#asset-turnover">Asset turnover</a><span lang="zh-CN">资产周转率</span></dt>
+<dd>Revenue divided by average total assets, showing how many currency units of sales each unit of assets generates. Industry structure dominates comparisons; asset-light firms may show very high ratios.</dd></div><div id="debt-to-assets" class="entry">
+<dt><a href="#debt-to-assets">Debt to assets (leverage)</a><span lang="zh-CN">资产负债率（杠杆）</span></dt>
+<dd>Total debt (or total liabilities) divided by total assets, with the numerator convention stated. The ratio measures accounting leverage, not market risk or ability to service debt; off-balance-sheet items and net debt matter.</dd></div><div id="book-to-market" class="entry">
+<dt><a href="#book-to-market">Book-to-market (B/M)</a><span lang="zh-CN">账面市值比</span></dt>
+<dd>Book value of equity divided by market capitalization. Some studies use the inverse (P/B); negative book equity needs separate treatment, and definitions of book value vary.</dd></div><div id="earnings-yield" class="entry">
+<dt><a href="#earnings-yield">Earnings yield</a><span lang="zh-CN">盈利收益率</span></dt>
+<dd>Earnings per share divided by price, or net income divided by market cap; it is the inverse of the P/E ratio. Negative earnings give a negative yield, and one-off items can distort the numerator.</dd></div></dl>
+<a class="top" href="#lookup">↑ Back to search</a></section></main></body></html>

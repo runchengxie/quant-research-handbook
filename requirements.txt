@@ -1,0 +1,9 @@
+# Tested on CPython 3.11, Linux. Direct libraries and compatibility pins.
+pyqlib==0.9.7
+alphalens-reloaded==0.4.6
+pandas==2.2.3
+scipy==1.14.1
+numpy==1.26.4
+mlflow==2.22.5
+setuptools==80.10.2
+matplotlib==3.9.4
