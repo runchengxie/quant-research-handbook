@@ -44,6 +44,14 @@ class Handbook(unittest.TestCase):
                 if link.fragment:
                     self.assertIn(link.fragment, pages[dest].ids)
 
+    def test_theme_control(self):
+        for path in (ROOT / 'docs').glob('*.html'):
+            source = path.read_text()
+            page = Page(source)
+            self.assertEqual(page.ids.count('theme-toggle'), 1, path.name)
+            self.assertEqual(sum(Path(link.path).name == 'theme.js' for link in page.links), 1)
+            self.assertLess(source.index('theme.js'), source.index('<header'), path.name)
+
     def test_glossary(self):
         ids = [line.split('\t')[0] for f in sorted((ROOT / 'terms').glob('*.tsv'))
                for line in f.read_text().splitlines() if line.strip()]

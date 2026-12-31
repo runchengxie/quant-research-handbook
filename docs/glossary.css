@@ -1,20 +1,5 @@
 :root {
-  color-scheme: light dark;
-  --paper: #faf9f5;
-  --ink: #201f1c;
-  --secondary: #5c5a54;
-  --accent: #992f1d;
-  --rule: #ccc9bf;
   --serif: Georgia, 'Songti SC', SimSun, 'Noto Serif CJK SC', serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #1c1c1a;
-    --ink: #f2efe7;
-    --secondary: #bdbab2;
-    --accent: #ff9a7f;
-    --rule: #4a4a43;
-  }
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
@@ -29,6 +14,7 @@ a { color: var(--accent); text-underline-offset: .18em }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
 header { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; align-items: baseline; border-bottom: 3px solid; padding-bottom: .8rem }
 header a:first-child { color: inherit; text-decoration: none; font: bold clamp(1.4rem, 4vw, 2.1rem)/1.2 var(--serif) }
+.header-tools { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem }
 h1 { font: bold clamp(2.5rem, 6vw, 4.75rem)/1.15 var(--serif); margin: 2.5rem 0 .6rem }
 p { margin: 0 0 1.4rem; color: var(--secondary) }
 .intro p { max-width: 56rem }
