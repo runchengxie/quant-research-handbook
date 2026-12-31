@@ -29,22 +29,13 @@
 <p class="answer">模型每档差 20 分，收益却从 0.3% 一下跳到 10%。普通 IC 衡量线性关系，算出来是 0.724820。只看先后顺序，三个工具算出的 Rank IC 都是 1。</p>
 
 <figure class="figure" id="figure-1">
-<figcaption><span class="figlabel">图 1</span>保持五只股票的收益不变，只把 B 的分数从 80 调到 60，与 C 并列。普通 IC 上升，Rank IC 反而下降。</figcaption>
-<div class="chart">
-<div class="panel">
-<h3>原始打分 · A 涨 10%，E 持平</h3>
-<ul class="bars"><li class="bar-row is-pearson"><span class="bar-name">Qlib IC</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:72.482%"></span></span><span class="bar-value">0.724820</span></li><li class="bar-row is-rank"><span class="bar-name">Qlib Rank IC</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:100%"></span></span><span class="bar-value">1.000000</span></li><li class="bar-row is-rank"><span class="bar-name">Alphalens</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:100%"></span></span><span class="bar-value">1.000000</span></li><li class="bar-row is-pearson"><span class="bar-name">SciPy Pearson</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:72.482%"></span></span><span class="bar-value">0.724820</span></li><li class="bar-row is-rank"><span class="bar-name">SciPy Spearman</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:100%"></span></span><span class="bar-value">1.000000</span></li></ul>
+<figcaption><span class="figlabel">图 1</span>同一天、同样五只模拟股票，两种算法得出的相关系数。</figcaption>
+<div class="bars-wrap">
+<ul class="bars"><li class="bar-row is-pearson"><span class="bar-name">普通 IC</span><span class="bar-track" aria-hidden="true"><span class="bar-fill ink-fill" style="--v:72.482%"></span></span><span class="bar-value">0.724820</span></li><li class="bar-row is-rank"><span class="bar-name">Rank IC</span><span class="bar-track" aria-hidden="true"><span class="bar-fill ink-fill" style="--v:100%"></span></span><span class="bar-value">1.000000</span></li></ul>
+<div class="scale" aria-hidden="true"><span></span><div class="scale-track"><span>0</span><span>0.5</span><span>1</span></div><span></span></div>
 </div>
-<div class="panel">
-<h3>并列：B、C 分数同为 60</h3>
-<ul class="bars"><li class="bar-row is-pearson"><span class="bar-name">Qlib IC</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:84.2277%"></span></span><span class="bar-value">0.842277</span></li><li class="bar-row is-rank"><span class="bar-name">Qlib Rank IC</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:97.4679%"></span></span><span class="bar-value">0.974679</span></li><li class="bar-row is-rank"><span class="bar-name">Alphalens</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:97.4679%"></span></span><span class="bar-value">0.974679</span></li><li class="bar-row is-pearson"><span class="bar-name">SciPy Pearson</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:84.2277%"></span></span><span class="bar-value">0.842277</span></li><li class="bar-row is-rank"><span class="bar-name">SciPy Spearman</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:97.4679%"></span></span><span class="bar-value">0.974679</span></li></ul>
-</div>
-</div>
-<p class="legend"><span><span class="swatch pearson" aria-hidden="true"></span>砖红柱＝普通 Pearson IC</span><span><span class="swatch rank" aria-hidden="true"></span>墨色柱＝秩（Spearman）IC</span><span>柱长按 0–1 标度；标注为六位小数原始输出。</span></p>
-<p class="fig-note">基线与并列使用同一组未来收益。两根普通 IC 柱完全一致，三根秩相关柱也完全一致。五种情形的完整输出见表 2。</p>
+<p class="fig-note">两个指标的取值范围都是 −1 到 1，图中只画了正值部分。单日模拟数据只能用来核对算法，不能说明策略能否赚钱。</p>
 </figure>
-
-<p class="limits"><strong>局限。</strong> 这五只股票和一天的收益都是模拟数据。实验只核对指标函数，没有估计长期预测能力，也没有测试交易收益。</p>
 
 <section aria-labelledby="inputs-heading">
 <h2 id="inputs-heading">五只股票的输入与三种变化</h2>
@@ -52,7 +43,7 @@
 <div class="table-wrap" role="region" aria-label="输入表" tabindex="0">
 <table class="input-table">
 <caption>表 1. 五只合成股票及三种变体。表 2 的配对数列统计分数与收益都有效的记录数。</caption>
-<thead><tr><th scope="col">股票</th><th scope="col" class="num">基线分数</th><th scope="col" class="num">基线 1D</th><th scope="col" class="num">并列分数</th><th scope="col" class="num">缺失 1D</th><th scope="col" class="num">常数分数</th></tr></thead>
+<thead><tr><th scope="col">股票</th><th scope="col" class="num">基线分数（分）</th><th scope="col" class="num">基线 1D（小数）</th><th scope="col" class="num">并列分数（分）</th><th scope="col" class="num">缺失 1D（小数）</th><th scope="col" class="num">常数分数（分）</th></tr></thead>
 <tbody>
 <tr><th scope="row">A</th><td class="num">100</td><td class="num">0.100</td><td class="num">100</td><td class="num">NaN</td><td class="num">60</td></tr>
 <tr><th scope="row">B</th><td class="num">80</td><td class="num">0.003</td><td class="num">60</td><td class="num">0.003</td><td class="num">60</td></tr>
@@ -70,7 +61,7 @@
 <div class="table-wrap" role="region" aria-label="完整结果表" tabindex="0">
 <table class="result-table">
 <caption>表 2. 基线、并列、缺失、配对与常数输入的完整输出。记录数是输入行数；配对数是分数与收益都非缺失的行数。</caption>
-<thead><tr><th scope="col">情形</th><th scope="col" class="num">记录</th><th scope="col" class="num">配对</th><th scope="col" class="num">Qlib IC</th><th scope="col" class="num">Qlib Rank IC</th><th scope="col" class="num">Alphalens</th><th scope="col" class="num">SciPy Pearson</th><th scope="col" class="num">SciPy Spearman</th></tr></thead>
+<thead><tr><th scope="col">情形</th><th scope="col" class="num">记录（条）</th><th scope="col" class="num">配对（对）</th><th scope="col" class="num">Qlib IC</th><th scope="col" class="num">Qlib Rank IC</th><th scope="col" class="num">Alphalens</th><th scope="col" class="num">SciPy Pearson</th><th scope="col" class="num">SciPy Spearman</th></tr></thead>
 <tbody>
 <tr><th scope="row">base</th><td class="num">5</td><td class="num">5</td><td class="num">0.724820</td><td class="num">1.000000</td><td class="num">1.000000</td><td class="num">0.724820</td><td class="num">1.000000</td></tr>
 <tr><th scope="row">ties</th><td class="num">5</td><td class="num">5</td><td class="num">0.842277</td><td class="num">0.974679</td><td class="num">0.974679</td><td class="num">0.842277</td><td class="num">0.974679</td></tr>
@@ -117,7 +108,7 @@
 
 <aside class="sidebar" aria-labelledby="terms-heading">
 <h2 id="terms-heading">本章术语入口</h2>
-<ul class="terms"><li><a href="./glossary.zh-CN.html#ic">信息系数（普通 IC）</a><span>同一天各股分数与未来收益的 Pearson 相关。</span></li><li><a href="./glossary.zh-CN.html#rank-ic">秩信息系数（Rank IC）</a><span>并列取平均名次后的 Spearman 相关；排序全对得 1。</span></li><li><a href="./glossary.zh-CN.html#forward-return">未来收益率</a><span>从入场到退出的结果；本页用小数，不用百分数。</span></li><li><a href="./glossary.zh-CN.html#factor-dispersion">因子离散度</a><span>分数在股票间的分散程度；全部分数相同则 IC 无定义。</span></li><li><a href="./glossary.zh-CN.html#missing-rate">缺失率</a><span>缺失观测占应有观测的比例；同时核对还剩多少配对。</span></li><li><a href="./glossary.zh-CN.html#monotonicity">分层单调性</a><span>按分数排序分组后收益是否逐级上升；只看 Rank IC 不足以判断相邻组倒挂。</span></li></ul>
+<ol class="terms"><li><a href="./glossary.zh-CN.html#ic">信息系数（普通 IC）</a></li><li><a href="./glossary.zh-CN.html#rank-ic">秩信息系数（Rank IC）</a></li><li><a href="./glossary.zh-CN.html#forward-return">未来收益率</a></li><li><a href="./glossary.zh-CN.html#factor-dispersion">因子离散度</a></li><li><a href="./glossary.zh-CN.html#missing-rate">缺失率</a></li><li><a href="./glossary.zh-CN.html#monotonicity">分层单调性</a></li></ol>
 <p class="more"><a href="./glossary.zh-CN.html">查看全部术语 →</a></p>
 </aside>
 </main>

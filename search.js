@@ -2,12 +2,18 @@
 const query = document.getElementById('query');
 const category = document.getElementById('category');
 const langLink = document.getElementById('switch');
+const searchBar = document.querySelector('[role="search"]');
 const alternate = langLink.getAttribute('href');
 const params = new URLSearchParams(location.search);
 const chinese = document.documentElement.lang === 'zh-CN';
 
 function normalize(value) {
   return value.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+function updateScrollOffset() {
+  const height = searchBar.hidden ? 0 : searchBar.getBoundingClientRect().height;
+  document.documentElement.style.setProperty('--scroll-offset', `${Math.ceil(height + 16)}px`);
 }
 
 const sections = Array.from(document.querySelectorAll('section'), section => ({
@@ -27,7 +33,8 @@ function syncLinks(hash) {
   const state = new URLSearchParams();
   if (query.value.trim()) state.set('q', query.value.trim());
   if (category.value) state.set('category', category.value);
-  const suffix = (state.size ? '?' + state : '') + hash;
+  const serialized = state.toString();
+  const suffix = (serialized ? '?' + serialized : '') + hash;
   langLink.href = alternate + suffix;
   // Some browsers restrict history updates for file: URLs.
   try {
@@ -59,27 +66,55 @@ function filter(hash = '') {
   syncLinks(hash);
 }
 
+function hashTarget() {
+  const raw = location.hash.slice(1);
+  if (!raw) return null;
+  let decoded = raw;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    // Fall back to the raw fragment when it is not valid percent-encoding.
+  }
+  return document.getElementById(decoded) || document.getElementById(raw);
+}
+
 function followAnchor() {
-  const target = document.getElementById(location.hash.slice(1));
+  const target = hashTarget();
   if (target && target.closest('[hidden]')) {
     query.value = category.value = '';
     filter(location.hash);
   }
   syncLinks(location.hash);
-  if (target) target.scrollIntoView();
+  if (!target) return;
+  if (target.id === 'lookup') {
+    window.scrollTo({ top: 0, left: 0 });
+  } else {
+    target.scrollIntoView();
+  }
 }
 
 query.value = params.get('q') || '';
 category.value = params.get('category') || '';
 if (category.selectedIndex < 0) category.value = '';
-query.addEventListener('input', () => filter());
-category.addEventListener('change', () => filter());
+function showFirstMatch() {
+  // Reset the reading position only when the reader has passed the search bar.
+  const start = searchBar.parentElement.querySelector('#lookup').getBoundingClientRect().bottom;
+  if (start < 0) window.scrollBy(0, start);
+  filter();
+}
+query.addEventListener('input', showFirstMatch);
+category.addEventListener('change', showFirstMatch);
 document.getElementById('clear').addEventListener('click', () => {
   query.value = category.value = '';
-  filter();
+  showFirstMatch();
   query.focus();
 });
 window.addEventListener('hashchange', followAnchor);
-document.querySelector('[role="search"]').hidden = false;
+searchBar.hidden = false;
+updateScrollOffset();
+if (typeof ResizeObserver !== 'undefined') {
+  new ResizeObserver(updateScrollOffset).observe(searchBar);
+}
+window.addEventListener('resize', updateScrollOffset);
 filter(location.hash);
 followAnchor();
