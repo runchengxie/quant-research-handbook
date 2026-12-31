@@ -66,13 +66,13 @@ def render(zh: bool) -> str:
 <link rel="stylesheet" href="glossary.css"><script defer src="search.js"></script></head>
 <body><header><a href="{home}">{name}</a>
 <a id="switch" lang="{target}" hreflang="{target}" href="{tr('glossary.zh-CN.html', 'glossary.html')}">{tr('简体中文', 'English')}</a></header>
-<main><div id="lookup"><h1>{heading}</h1>
+<main><div id="lookup" class="intro"><h1>{heading}</h1>
 <p>{tr(f'{total} terms in {len(sections)} subjects. Select a term to link to its definition.', f'共 {len(sections)} 类，{total} 个词条。点击术语名称即可定位并收藏。')}</p>
-<div role="search" hidden>
-<label>{tr('English, Chinese or abbreviation', '中文、英文或缩写')}<input type="search" id="query" placeholder="{tr('e.g. Rank IC, DSR, 回撤', '例如 回撤、Rank IC、DSR')}" autocomplete="off"></label>
-<label>{tr('Subject', '分类')}<select id="category"><option value="">{tr('All subjects', '全部分类')}</option>{''.join(options)}</select></label>
+<noscript><nav>{' · '.join(subjects)}</nav></noscript></div>
+<div role="search" hidden aria-label="{tr('Glossary search', '术语检索')}">
+<label><span class="field-label">{tr('English, Chinese or abbreviation', '中文、英文或缩写')}</span><input type="search" id="query" placeholder="{tr('e.g. Rank IC, DSR, 回撤', '例如 回撤、Rank IC、DSR')}" autocomplete="off"></label>
+<label><span class="field-label">{tr('Subject', '分类')}</span><select id="category"><option value="">{tr('All subjects', '全部分类')}</option>{''.join(options)}</select></label>
 <button id="clear" type="button">{tr('Reset', '清空')}</button>
 <output id="count" aria-live="polite"></output></div>
-<noscript><nav>{' · '.join(subjects)}</nav></noscript></div>
 <p id="empty" hidden>{tr('No matches. Try a shorter term or reset the subject.', '未找到匹配项。请缩短关键词或清空分类。')}</p>
 {''.join(sections)}</main></body></html>'''

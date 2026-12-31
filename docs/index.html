@@ -29,22 +29,13 @@
 <p class="answer">Because ordinary IC measures linear association, not rank order: A's 10% return stretches the value gaps and leaves Pearson correlation at 0.724820, while rank IC is 1.000000 in all three implementations.</p>
 
 <figure class="figure" id="figure-1">
-<figcaption><span class="figlabel">Figure 1</span>Same five stocks on one synthetic date: ordinary IC depends on the spacing of values, while rank IC only sees order. The B/C tie shows how equal scores cost a little rank accuracy.</figcaption>
-<div class="chart">
-<div class="panel">
-<h3>Original scores · A +10%, E flat</h3>
-<ul class="bars"><li class="bar-row is-pearson"><span class="bar-name">Qlib IC</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:72.482%"></span></span><span class="bar-value">0.724820</span></li><li class="bar-row is-rank"><span class="bar-name">Qlib Rank IC</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:100%"></span></span><span class="bar-value">1.000000</span></li><li class="bar-row is-rank"><span class="bar-name">Alphalens</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:100%"></span></span><span class="bar-value">1.000000</span></li><li class="bar-row is-pearson"><span class="bar-name">SciPy Pearson</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:72.482%"></span></span><span class="bar-value">0.724820</span></li><li class="bar-row is-rank"><span class="bar-name">SciPy Spearman</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:100%"></span></span><span class="bar-value">1.000000</span></li></ul>
+<figcaption><span class="figlabel">Figure 1</span>Two correlations for the same five simulated stocks on one day.</figcaption>
+<div class="bars-wrap">
+<ul class="bars"><li class="bar-row is-pearson"><span class="bar-name">Ordinary IC</span><span class="bar-track" aria-hidden="true"><span class="bar-fill ink-fill" style="--v:72.482%"></span></span><span class="bar-value">0.724820</span></li><li class="bar-row is-rank"><span class="bar-name">Rank IC</span><span class="bar-track" aria-hidden="true"><span class="bar-fill ink-fill" style="--v:100%"></span></span><span class="bar-value">1.000000</span></li></ul>
+<div class="scale" aria-hidden="true"><span></span><div class="scale-track"><span>0</span><span>0.5</span><span>1</span></div><span></span></div>
 </div>
-<div class="panel">
-<h3>Ties: B and C both score 60</h3>
-<ul class="bars"><li class="bar-row is-pearson"><span class="bar-name">Qlib IC</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:84.2277%"></span></span><span class="bar-value">0.842277</span></li><li class="bar-row is-rank"><span class="bar-name">Qlib Rank IC</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:97.4679%"></span></span><span class="bar-value">0.974679</span></li><li class="bar-row is-rank"><span class="bar-name">Alphalens</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:97.4679%"></span></span><span class="bar-value">0.974679</span></li><li class="bar-row is-pearson"><span class="bar-name">SciPy Pearson</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:84.2277%"></span></span><span class="bar-value">0.842277</span></li><li class="bar-row is-rank"><span class="bar-name">SciPy Spearman</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--v:97.4679%"></span></span><span class="bar-value">0.974679</span></li></ul>
-</div>
-</div>
-<p class="legend"><span><span class="swatch pearson" aria-hidden="true"></span>Rust bars = ordinary Pearson IC</span><span><span class="swatch rank" aria-hidden="true"></span>Ink bars = rank (Spearman) IC</span><span>Bar length uses a 0–1 scale; labels are exact six-decimal outputs.</span></p>
-<p class="fig-note">Base and ties share the same forward returns. The two ordinary IC bars agree exactly, and all three rank bars agree exactly. The complete five-case output appears in Table 2.</p>
+<p class="fig-note">Both coefficients range from −1 to 1. Only the positive half is shown here. One simulated day cannot establish predictive skill or profitability.</p>
 </figure>
-
-<p class="limits"><strong>Limits.</strong> Five synthetic stocks on one day illustrate function behavior. We did not estimate long-run predictive skill or test trading returns.</p>
 
 <section aria-labelledby="inputs-heading">
 <h2 id="inputs-heading">Five stocks, three changes</h2>
@@ -52,7 +43,7 @@
 <div class="table-wrap" role="region" aria-label="Input table" tabindex="0">
 <table class="input-table">
 <caption>Table 1. The five synthetic stocks and the three variants. Pairs in Table 2 counts rows where both score and return are present.</caption>
-<thead><tr><th scope="col">Asset</th><th scope="col" class="num">Base factor</th><th scope="col" class="num">Base 1D</th><th scope="col" class="num">Ties factor</th><th scope="col" class="num">Missing 1D</th><th scope="col" class="num">Constant factor</th></tr></thead>
+<thead><tr><th scope="col">Asset</th><th scope="col" class="num">Base factor (pts)</th><th scope="col" class="num">Base 1D (decimal)</th><th scope="col" class="num">Ties factor (pts)</th><th scope="col" class="num">Missing 1D (decimal)</th><th scope="col" class="num">Constant factor (pts)</th></tr></thead>
 <tbody>
 <tr><th scope="row">A</th><td class="num">100</td><td class="num">0.100</td><td class="num">100</td><td class="num">NaN</td><td class="num">60</td></tr>
 <tr><th scope="row">B</th><td class="num">80</td><td class="num">0.003</td><td class="num">60</td><td class="num">0.003</td><td class="num">60</td></tr>
@@ -70,7 +61,7 @@
 <div class="table-wrap" role="region" aria-label="Complete result table" tabindex="0">
 <table class="result-table">
 <caption>Table 2. Complete output for base, ties, missing, paired and constant inputs. Rows counts input records; pairs counts rows with both score and return present.</caption>
-<thead><tr><th scope="col">Case</th><th scope="col" class="num">Rows</th><th scope="col" class="num">Pairs</th><th scope="col" class="num">Qlib IC</th><th scope="col" class="num">Qlib Rank IC</th><th scope="col" class="num">Alphalens</th><th scope="col" class="num">SciPy Pearson</th><th scope="col" class="num">SciPy Spearman</th></tr></thead>
+<thead><tr><th scope="col">Case</th><th scope="col" class="num">Rows (count)</th><th scope="col" class="num">Pairs (count)</th><th scope="col" class="num">Qlib IC</th><th scope="col" class="num">Qlib Rank IC</th><th scope="col" class="num">Alphalens</th><th scope="col" class="num">SciPy Pearson</th><th scope="col" class="num">SciPy Spearman</th></tr></thead>
 <tbody>
 <tr><th scope="row">base</th><td class="num">5</td><td class="num">5</td><td class="num">0.724820</td><td class="num">1.000000</td><td class="num">1.000000</td><td class="num">0.724820</td><td class="num">1.000000</td></tr>
 <tr><th scope="row">ties</th><td class="num">5</td><td class="num">5</td><td class="num">0.842277</td><td class="num">0.974679</td><td class="num">0.974679</td><td class="num">0.842277</td><td class="num">0.974679</td></tr>
@@ -117,7 +108,7 @@
 
 <aside class="sidebar" aria-labelledby="terms-heading">
 <h2 id="terms-heading">Glossary entry points</h2>
-<ul class="terms"><li><a href="./glossary.html#ic">Information coefficient (IC)</a><span>Pearson correlation of scores and forward returns across stocks on one date.</span></li><li><a href="./glossary.html#rank-ic">Rank information coefficient</a><span>Spearman correlation after average ranks; a perfect order gives 1.</span></li><li><a href="./glossary.html#forward-return">Forward return</a><span>Outcome from entry to exit; decimals here, not percent.</span></li><li><a href="./glossary.html#factor-dispersion">Factor dispersion</a><span>Cross-sectional spread of scores; constant scores leave IC undefined.</span></li><li><a href="./glossary.html#missing-rate">Missing rate</a><span>Missing observations over expected observations; check which pairs survive.</span></li><li><a href="./glossary.html#monotonicity">Monotonicity</a><span>Whether returns rise across ordered score buckets; rank IC alone does not test bucket-by-bucket reversals.</span></li></ul>
+<ol class="terms"><li><a href="./glossary.html#ic">Information coefficient (IC)</a></li><li><a href="./glossary.html#rank-ic">Rank information coefficient</a></li><li><a href="./glossary.html#forward-return">Forward return</a></li><li><a href="./glossary.html#factor-dispersion">Factor dispersion</a></li><li><a href="./glossary.html#missing-rate">Missing rate</a></li><li><a href="./glossary.html#monotonicity">Monotonicity</a></li></ol>
 <p class="more"><a href="./glossary.html">All glossary terms →</a></p>
 </aside>
 </main>

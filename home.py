@@ -23,18 +23,8 @@ def render(zh: bool) -> str:
     other_lang = "en" if zh else "zh-CN"
 
     bars = [
-        ("Qlib IC", "0.724820", "72.482%", "pearson"),
-        ("Qlib Rank IC", "1.000000", "100%", "rank"),
-        ("Alphalens", "1.000000", "100%", "rank"),
-        ("SciPy Pearson", "0.724820", "72.482%", "pearson"),
-        ("SciPy Spearman", "1.000000", "100%", "rank"),
-    ]
-    tied_bars = [
-        ("Qlib IC", "0.842277", "84.2277%", "pearson"),
-        ("Qlib Rank IC", "0.974679", "97.4679%", "rank"),
-        ("Alphalens", "0.974679", "97.4679%", "rank"),
-        ("SciPy Pearson", "0.842277", "84.2277%", "pearson"),
-        ("SciPy Spearman", "0.974679", "97.4679%", "rank"),
+        (tr("Ordinary IC", "普通 IC"), "0.724820", "72.482%", "pearson"),
+        ("Rank IC", "1.000000", "100%", "rank"),
     ]
 
     def bar_list(rows):
@@ -42,7 +32,8 @@ def render(zh: bool) -> str:
             f'<li class="bar-row is-{kind}">'
             f'<span class="bar-name">{name}</span>'
             f'<span class="bar-track" aria-hidden="true">'
-            f'<span class="bar-fill" style="--v:{width}"></span></span>'
+            '<span class="bar-fill ink-fill" '
+            f'style="--v:{width}"></span></span>'
             f'<span class="bar-value">{value}</span></li>'
             for name, value, width, kind in rows
         )
@@ -64,61 +55,31 @@ def render(zh: bool) -> str:
         (
             "ic",
             tr("Information coefficient (IC)", "信息系数（普通 IC）"),
-            tr(
-                "Pearson correlation of scores and forward returns across "
-                "stocks on one date.",
-                "同一天各股分数与未来收益的 Pearson 相关。",
-            ),
         ),
         (
             "rank-ic",
             tr("Rank information coefficient", "秩信息系数（Rank IC）"),
-            tr(
-                "Spearman correlation after average ranks; a perfect order "
-                "gives 1.",
-                "并列取平均名次后的 Spearman 相关；排序全对得 1。",
-            ),
         ),
         (
             "forward-return",
             tr("Forward return", "未来收益率"),
-            tr(
-                "Outcome from entry to exit; decimals here, not percent.",
-                "从入场到退出的结果；本页用小数，不用百分数。",
-            ),
         ),
         (
             "factor-dispersion",
             tr("Factor dispersion", "因子离散度"),
-            tr(
-                "Cross-sectional spread of scores; constant scores leave IC "
-                "undefined.",
-                "分数在股票间的分散程度；全部分数相同则 IC 无定义。",
-            ),
         ),
         (
             "missing-rate",
             tr("Missing rate", "缺失率"),
-            tr(
-                "Missing observations over expected observations; check which "
-                "pairs survive.",
-                "缺失观测占应有观测的比例；同时核对还剩多少配对。",
-            ),
         ),
         (
             "monotonicity",
             tr("Monotonicity", "分层单调性"),
-            tr(
-                "Whether returns rise across ordered score buckets; rank IC "
-                "alone does not test bucket-by-bucket reversals.",
-                "按分数排序分组后收益是否逐级上升；只看 Rank IC 不足以判断相邻组倒挂。",
-            ),
         ),
     ]
     sidebar_items = "".join(
-        f'<li><a href="./{glossary}#{anchor}">{name}</a>'
-        f'<span>{definition}</span></li>'
-        for anchor, name, definition in sidebar_terms
+        f'<li><a href="./{glossary}#{anchor}">{name}</a></li>'
+        for anchor, name in sidebar_terms
     )
 
     return f'''<!doctype html>
@@ -156,30 +117,18 @@ def render(zh: bool) -> str:
 
 <figure class="figure" id="figure-1">
 <figcaption><span class="figlabel">{tr('Figure 1', '图 1')}</span>{tr(
-    "Same five stocks on one synthetic date: ordinary IC depends on the spacing of values, while rank IC only sees order. The B/C tie shows how equal scores cost a little rank accuracy.",
-    "保持五只股票的收益不变，只把 B 的分数从 80 调到 60，与 C 并列。普通 IC 上升，Rank IC 反而下降。",
+    "Two correlations for the same five simulated stocks on one day.",
+    "同一天、同样五只模拟股票，两种算法得出的相关系数。",
 )}</figcaption>
-<div class="chart">
-<div class="panel">
-<h3>{tr('Original scores · A +10%, E flat', '原始打分 · A 涨 10%，E 持平')}</h3>
+<div class="bars-wrap">
 <ul class="bars">{bar_list(bars)}</ul>
+<div class="scale" aria-hidden="true"><span></span><div class="scale-track"><span>0</span><span>0.5</span><span>1</span></div><span></span></div>
 </div>
-<div class="panel">
-<h3>{tr('Ties: B and C both score 60', '并列：B、C 分数同为 60')}</h3>
-<ul class="bars">{bar_list(tied_bars)}</ul>
-</div>
-</div>
-<p class="legend"><span><span class="swatch pearson" aria-hidden="true"></span>{tr('Rust bars = ordinary Pearson IC', '砖红柱＝普通 Pearson IC')}</span><span><span class="swatch rank" aria-hidden="true"></span>{tr('Ink bars = rank (Spearman) IC', '墨色柱＝秩（Spearman）IC')}</span><span>{tr('Bar length uses a 0–1 scale; labels are exact six-decimal outputs.', '柱长按 0–1 标度；标注为六位小数原始输出。')}</span></p>
 <p class="fig-note">{tr(
-    "Base and ties share the same forward returns. The two ordinary IC bars agree exactly, and all three rank bars agree exactly. The complete five-case output appears in Table 2.",
-    "基线与并列使用同一组未来收益。两根普通 IC 柱完全一致，三根秩相关柱也完全一致。五种情形的完整输出见表 2。",
+    "Both coefficients range from −1 to 1. Only the positive half is shown here. One simulated day cannot establish predictive skill or profitability.",
+    "两个指标的取值范围都是 −1 到 1，图中只画了正值部分。单日模拟数据只能用来核对算法，不能说明策略能否赚钱。",
 )}</p>
 </figure>
-
-<p class="limits"><strong>{tr('Limits.', '局限。')}</strong> {tr(
-    "Five synthetic stocks on one day illustrate function behavior. We did not estimate long-run predictive skill or test trading returns.",
-    "这五只股票和一天的收益都是模拟数据。实验只核对指标函数，没有估计长期预测能力，也没有测试交易收益。",
-)}</p>
 
 <section aria-labelledby="inputs-heading">
 <h2 id="inputs-heading">{tr('Five stocks, three changes', '五只股票的输入与三种变化')}</h2>
@@ -190,7 +139,7 @@ def render(zh: bool) -> str:
 <div class="table-wrap" role="region" aria-label="{tr('Input table', '输入表')}" tabindex="0">
 <table class="input-table">
 <caption>{tr('Table 1. The five synthetic stocks and the three variants. Pairs in Table 2 counts rows where both score and return are present.', '表 1. 五只合成股票及三种变体。表 2 的配对数列统计分数与收益都有效的记录数。')}</caption>
-<thead><tr><th scope="col">{tr('Asset', '股票')}</th><th scope="col" class="num">{tr('Base factor', '基线分数')}</th><th scope="col" class="num">{tr('Base 1D', '基线 1D')}</th><th scope="col" class="num">{tr('Ties factor', '并列分数')}</th><th scope="col" class="num">{tr('Missing 1D', '缺失 1D')}</th><th scope="col" class="num">{tr('Constant factor', '常数分数')}</th></tr></thead>
+<thead><tr><th scope="col">{tr('Asset', '股票')}</th><th scope="col" class="num">{tr('Base factor (pts)', '基线分数（分）')}</th><th scope="col" class="num">{tr('Base 1D (decimal)', '基线 1D（小数）')}</th><th scope="col" class="num">{tr('Ties factor (pts)', '并列分数（分）')}</th><th scope="col" class="num">{tr('Missing 1D (decimal)', '缺失 1D（小数）')}</th><th scope="col" class="num">{tr('Constant factor (pts)', '常数分数（分）')}</th></tr></thead>
 <tbody>
 <tr><th scope="row">A</th><td class="num">100</td><td class="num">0.100</td><td class="num">100</td><td class="num">NaN</td><td class="num">60</td></tr>
 <tr><th scope="row">B</th><td class="num">80</td><td class="num">0.003</td><td class="num">60</td><td class="num">0.003</td><td class="num">60</td></tr>
@@ -211,7 +160,7 @@ def render(zh: bool) -> str:
 <div class="table-wrap" role="region" aria-label="{tr('Complete result table', '完整结果表')}" tabindex="0">
 <table class="result-table">
 <caption>{tr('Table 2. Complete output for base, ties, missing, paired and constant inputs. Rows counts input records; pairs counts rows with both score and return present.', '表 2. 基线、并列、缺失、配对与常数输入的完整输出。记录数是输入行数；配对数是分数与收益都非缺失的行数。')}</caption>
-<thead><tr><th scope="col">{tr('Case', '情形')}</th><th scope="col" class="num">{tr('Rows', '记录')}</th><th scope="col" class="num">{tr('Pairs', '配对')}</th><th scope="col" class="num">Qlib IC</th><th scope="col" class="num">Qlib Rank IC</th><th scope="col" class="num">Alphalens</th><th scope="col" class="num">SciPy Pearson</th><th scope="col" class="num">SciPy Spearman</th></tr></thead>
+<thead><tr><th scope="col">{tr('Case', '情形')}</th><th scope="col" class="num">{tr('Rows (count)', '记录（条）')}</th><th scope="col" class="num">{tr('Pairs (count)', '配对（对）')}</th><th scope="col" class="num">Qlib IC</th><th scope="col" class="num">Qlib Rank IC</th><th scope="col" class="num">Alphalens</th><th scope="col" class="num">SciPy Pearson</th><th scope="col" class="num">SciPy Spearman</th></tr></thead>
 <tbody>
 <tr><th scope="row">base</th><td class="num">5</td><td class="num">5</td><td class="num">0.724820</td><td class="num">1.000000</td><td class="num">1.000000</td><td class="num">0.724820</td><td class="num">1.000000</td></tr>
 <tr><th scope="row">ties</th><td class="num">5</td><td class="num">5</td><td class="num">0.842277</td><td class="num">0.974679</td><td class="num">0.974679</td><td class="num">0.842277</td><td class="num">0.974679</td></tr>
@@ -302,7 +251,7 @@ def render(zh: bool) -> str:
 
 <aside class="sidebar" aria-labelledby="terms-heading">
 <h2 id="terms-heading">{tr('Glossary entry points', '本章术语入口')}</h2>
-<ul class="terms">{sidebar_items}</ul>
+<ol class="terms">{sidebar_items}</ol>
 <p class="more"><a href="./{glossary}">{tr('All glossary terms →', '查看全部术语 →')}</a></p>
 </aside>
 </main>

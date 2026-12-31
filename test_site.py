@@ -59,9 +59,12 @@ class Handbook(unittest.TestCase):
             text = f.read_text()
             rows = text.split('<tbody>')[2].split('</tbody>')[0]
             values = [v for row in rows.split('</tr>') for v in re.findall(r'<td class="num">(.*?)</td>', row)[2:]]
-            self.assertEqual(values, ' '.join(expected).replace('1 ', '1.000000 ').split())
-            self.assertEqual(re.findall(r'class="bar-value">([.0-9]+)', text), values[:10])
-            widths = re.findall(r'--v:([.0-9]+)%', text)
-            self.assertEqual(len(widths), 10)
-            for width, value in zip(widths, values):
+            self.assertEqual(values, ['1.000000' if v == '1' else v for row in expected for v in row.split()])
+            # Only the two base-case Qlib numbers are plotted. Keep all 25 results above.
+            labels = re.findall(r'class="bar-value">([.0-9]+)', text)
+            self.assertEqual(labels, values[:2])
+            widths = re.findall(r'--v:\s*([.0-9]+)%', text)
+            self.assertEqual(len(widths), 2)
+            self.assertEqual(text.count('ink-fill'), 2)
+            for width, value in zip(widths, labels):
                 self.assertAlmostEqual(float(width), float(value)*100)
